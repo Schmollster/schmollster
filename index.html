@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#120d1f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Schmollster">
 <title>Schmollster</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -208,6 +214,7 @@
   .stop-chip select{width:auto;background:transparent;border:0;color:var(--text);padding:4px 6px;font:500 13px Inter,sans-serif}
   .icon-btn{width:36px;height:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0}
   .icon-btn[hidden]{display:none}
+  .icon.fs-top{display:grid;place-items:center;padding:0;position:absolute;left:16px;top:50%;transform:translateY(-50%)}.icon.fs-top[hidden]{display:none}.icon.fs-top svg{width:18px;height:18px}
   .icon-btn svg{width:18px;height:18px}
   .stage-visual{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;margin:8px 0 4px}
   .stage-visual #turntable{width:100%;max-width:440px;max-height:100%;height:auto}
@@ -506,6 +513,7 @@
 </div>
 <header class="top">
   <button class="icon" id="btn-back" aria-label="Zurück" hidden>←</button>
+  <button class="icon fs-top" id="btn-fs-top" aria-label="Vollbild" hidden></button>
   <div class="brand" id="brand">SCHMOLL<span>STER</span></div>
   <button class="icon" id="btn-settings" aria-label="Einstellungen" hidden>⚙</button>
 </header>
@@ -686,7 +694,7 @@
     </div>
     <div class="panel" id="fs-setting">
       <h2 style="margin-top:0">Spielen</h2>
-      <label class="chk small"><input type="checkbox" id="autofs"><span><b>Beim Spielen automatisch Vollbild.</b> Blendet auf dem Handy die Leiste oben aus, in der Android den gerade laufenden Song anzeigt. Zum Beenden: Vollbild-Knopf im Spielbildschirm oder Zurück-Geste.</span></label>
+      <label class="chk small"><input type="checkbox" id="autofs"><span><b>App im Vollbild.</b> Beim ersten Antippen verschwinden Browser- und Statusleiste (auch der laufende Song). Zurück in die normale Ansicht: Vollbild-Knopf oben links auf der Startseite bzw. oben rechts im Spielbildschirm.</span></label>
     </div>
     <div class="panel">
       <p class="small">Angemeldet als: <b id="set-user">–</b></p>
@@ -757,7 +765,7 @@ async function copyText(t) {
 let currentView = null;
 const backTarget = { create: 'home', review: 'create', play: 'home', settings: 'home' };
 function show(view) {
-  if (currentView === 'play' && view !== 'play') { releaseWakeLock(); exitFs(); fsOptOut = false; }
+  if (currentView === 'play' && view !== 'play') releaseWakeLock();
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + view));
   currentView = view;
   document.body.classList.toggle('on-home', view === 'home');
@@ -766,7 +774,8 @@ function show(view) {
   $('btn-back').hidden = !backTarget[view];
   $('btn-settings').hidden = view === 'setup' || view === 'settings';
   window.scrollTo(0, 0);
-  if (view === 'play') { requestWakeLock(); renderFsBtn(); }
+  if (view === 'play') requestWakeLock();
+  try { renderFsBtn(); } catch {}
 }
 
 /* =========================================================
@@ -1765,15 +1774,19 @@ async function enterFs() {
 let fsInternalExit = false, fsOptOut = false; // fsOptOut: Nutzer hat Vollbild selbst beendet → nicht ungefragt wieder einschalten
 async function exitFs() { if (isFs()) { fsInternalExit = true; try { await document.exitFullscreen(); } catch {} } }
 function renderFsBtn() {
-  const b = $('btn-fs'); if (!b) return;
-  if (!fsSupported()) { b.hidden = true; return; }
-  b.hidden = false;
-  b.innerHTML = isFs() ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-                       : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  b.setAttribute('aria-label', isFs() ? 'Vollbild beenden' : 'Vollbild'); b.title = b.getAttribute('aria-label');
+  const on = isFs(), sup = fsSupported();
+  const svg = on ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+                 : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  [['btn-fs', true], ['btn-fs-top', currentView === 'home']].forEach(([id, vis]) => {
+    const b = $(id); if (!b) return;
+    b.hidden = !sup || !vis; if (b.hidden) return;
+    b.innerHTML = svg;
+    b.setAttribute('aria-label', on ? 'Vollbild beenden' : 'Vollbild'); b.title = b.getAttribute('aria-label');
+  });
 }
 document.addEventListener('fullscreenchange', () => {
-  if (!isFs() && currentView === 'play' && !fsInternalExit) fsOptOut = true;
+  // Zurück-Geste bei sichtbarer App = bewusst beendet; App-/Tab-Wechsel (Seite verdeckt) zählt nicht
+  if (!isFs() && !fsInternalExit) setTimeout(() => { if (!isFs() && document.visibilityState === 'visible') fsOptOut = true; }, 400);
   fsInternalExit = false; renderFsBtn();
 });
 
@@ -1805,7 +1818,7 @@ function wire() {
     store.set('hs_cid', v); login('home');
   };
   $('btn-login').onclick = () => login('home');
-  $('go-play').onclick = () => { if (autoFs() && !fsOptOut) enterFs(); show('play'); renderPlayButtons(); renderFsBtn(); };
+  $('go-play').onclick = () => { fsOptOut = false; if (autoFs()) enterFs(); show('play'); renderPlayButtons(); renderFsBtn(); };
   $('design-opts').addEventListener('click', e => { const b = e.target.closest('.ed-opt'); if (b) { store.set('hs_edition', b.dataset.edition); renderDesignOpts(); } });
   $('btn-rules').onclick = () => { $('rules-sheet').hidden = false; };
   document.querySelectorAll('[data-rules-close]').forEach(b => b.addEventListener('click', () => { $('rules-sheet').hidden = true; }));
@@ -1814,9 +1827,14 @@ function wire() {
   $('nick').addEventListener('input', () => { store.set('hs_nick', $('nick').value.trim()); renderHello(); });
   // Lösung schließt beim Antippen außerhalb
   document.addEventListener('click', e => { const w = $('reveal-wrap'); if (w.open && !w.contains(e.target)) w.open = false; });
-  $('btn-fs').onclick = e => { e.stopPropagation(); if (isFs()) { exitFs(); fsOptOut = true; } else { fsOptOut = false; enterFs(); } };
-  // Seite per Kamera-Scan geöffnet: beim ersten Antippen im Spielbildschirm ins Vollbild
-  $('v-play').addEventListener('click', () => { if (autoFs() && !isFs() && !fsOptOut) enterFs(); });
+  const fsToggle = e => { e.stopPropagation(); if (isFs()) { exitFs(); fsOptOut = true; } else { fsOptOut = false; enterFs(); } };
+  $('btn-fs').onclick = fsToggle; $('btn-fs-top').onclick = fsToggle;
+  // App wirkt wie eine echte App: beim ersten Antippen (egal wo) ins Vollbild
+  document.addEventListener('click', e => {
+    if (!autoFs() || isFs() || fsOptOut) return;
+    if (e.target.closest('#btn-fs,#btn-fs-top,#redirect-uri,a[href],[data-nofs]')) return;
+    enterFs();
+  }, true);
   $('autofs').checked = autoFs();
   $('autofs').onchange = () => store.set('hs_autofs', $('autofs').checked);
   if (!fsSupported()) $('fs-setting').style.display = 'none';
@@ -1870,7 +1888,7 @@ function openCreate() {
 /* =========================================================
    Design-Umschalter (rein kosmetisch – Karten & Spielfunktion unverändert)
    ========================================================= */
-const APP_VERSION = '2.5';
+const APP_VERSION = '2.6';
 const TAGLINES = { standard: 'Hör rein. Rate das Jahr. Bau deine Zeitleiste.', classic: 'Hör hin. Erkenne das Werk. Ordne die Epoche.' };
 function currentTheme() { return document.documentElement.dataset.theme === 'classic' ? 'classic' : 'standard'; }
 function setTheme(t) {
