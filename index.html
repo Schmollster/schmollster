@@ -271,18 +271,34 @@
   @media (prefers-reduced-motion:reduce){html[data-theme="xmas"] body::before,html[data-theme="xmas"] body::after{display:none}}
 
 
-  /* ===== Spielbildschirm v2.3: Bild kleiner, Scan-Knopf groß im Daumenbereich ===== */
-  #v-play .stage-visual{flex:0 1 auto;height:clamp(150px,34vh,330px);margin:6px 0 2px}
-  #v-play .status{margin:4px 0 10px}
-  .pcontrols{gap:12px}
-  .pcontrols #btn-scan{min-height:clamp(72px,11vh,100px);font-size:clamp(20px,3vh,24px);border-radius:22px;letter-spacing:.01em}
-  .pcontrols #btn-scan::before{content:"";width:26px;height:26px;margin-right:10px;flex:none;background:currentColor;
+  /* ===== Spielbildschirm v2.4: Knöpfe unten bündig, Scan-Knopf groß ===== */
+  #v-play .stage-visual{flex:1 1 auto;min-height:0;margin:6px 0 2px}
+  #v-play .status{margin:2px 0 10px}
+  .pcontrols{gap:10px}
+  .pcontrols #btn-scan{min-height:clamp(84px,12.5vh,112px);font-size:clamp(19px,2.7vh,23px);border-radius:22px;letter-spacing:.01em;white-space:nowrap}
+  .pcontrols #btn-scan::before{content:"";width:28px;height:28px;margin-right:10px;flex:none;background:currentColor;
     -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10'/%3E%3C/svg%3E") center/contain no-repeat;
             mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10'/%3E%3C/svg%3E") center/contain no-repeat}
   .ctl-row .btn{min-height:52px}
-  #v-play .stage-visual #turntable{max-width:min(100%,290px)}
-  .play-spacer{flex:1 1 auto;min-height:8px}
   #reveal-wrap .reveal{top:calc(64px + 60px);bottom:auto}
+
+
+  /* ===== Klassik-Szene ===== */
+  .stage-visual .cello-stage{width:100%;height:100%;max-width:520px;aspect-ratio:auto}
+  .cello-stage > svg{width:100%;height:100%}
+  .cello-stage .cello-shadow{display:none}
+  .cello-stage .sc-tuba,.cello-stage .sc-piano{transform-box:fill-box;transform-origin:50% 100%}
+  .cello-stage.playing .sc-tuba{animation:tubapuff .75s ease-in-out infinite alternate}
+  @keyframes tubapuff{from{transform:scale(1)}to{transform:scale(1.022) translateY(-1px)}}
+  .cello-stage .t-key{transform-box:fill-box;transform-origin:center}
+  .cello-stage.playing .t-key{animation:tkey .45s ease-in-out infinite alternate}
+  .cello-stage.playing .t-key1{animation-delay:.15s}.cello-stage.playing .t-key2{animation-delay:.3s}.cello-stage.playing .t-key3{animation-delay:.08s}
+  @keyframes tkey{from{transform:translateY(0)}to{transform:translateY(3px)}}
+  .cello-stage.playing .t-bellin{animation:bellglow 1.2s ease-in-out infinite alternate}
+  @keyframes bellglow{from{opacity:1}to{opacity:.7}}
+  .cello-stage.playing .p-key{animation:pkey .9s steps(1) infinite}
+  @keyframes pkey{0%,60%{opacity:1}61%,100%{opacity:.35}}
+  .cello-stage.playing .sc-cello .c-body{filter:drop-shadow(0 0 14px rgba(216,168,90,.35))}
 
   /* Cello (nur im Classic-Design sichtbar) */
   .cello-stage,.hero-cello,.sp-cello,.sp-word-classic{display:none}
@@ -306,7 +322,7 @@
   html[data-theme="classic"] body{background:
       radial-gradient(900px 520px at 88% -12%,rgba(201,154,91,.10),transparent 60%),
       radial-gradient(800px 520px at -12% 112%,rgba(122,31,43,.16),transparent 60%),
-      url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='720'%20height='720'%3E%0A%3Cfilter%20id='t'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%0A%20%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.0021%200.0046'%20numOctaves='4'%20seed='17'%20stitchTiles='stitch'/%3E%0A%20%3CfeColorMatrix%20values='0%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%201%200%200%200%200'%20result='n'/%3E%0A%20%3CfeComponentTransfer%20in='n'%20result='steps'%3E%3CfeFuncA%20type='discrete'%20tableValues='0%200.04%200.04%200.11%200.06%200.16%200.16%200.07%200.13%200.03'/%3E%3C/feComponentTransfer%3E%0A%20%3CfeFlood%20flood-color='%237d8792'/%3E%3CfeComposite%20in2='steps'%20operator='in'%20result='tone'/%3E%0A%20%3CfeConvolveMatrix%20in='steps'%20order='3'%20kernelMatrix='-1%20-1%200%20-1%200%201%200%201%201'%20result='edge'/%3E%0A%20%3CfeComponentTransfer%20in='edge'%20result='edge2'%3E%3CfeFuncA%20type='linear'%20slope='1.6'/%3E%3C/feComponentTransfer%3E%0A%20%3CfeFlood%20flood-color='%23aab3bc'/%3E%3CfeComposite%20in2='edge2'%20operator='in'%20result='hl'/%3E%0A%20%3CfeMerge%3E%3CfeMergeNode%20in='tone'/%3E%3CfeMergeNode%20in='hl'/%3E%3C/feMerge%3E%0A%3C/filter%3E%0A%3Cfilter%20id='m'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%0A%20%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.008%200.012'%20numOctaves='4'%20seed='4'%20stitchTiles='stitch'/%3E%0A%20%3CfeColorMatrix%20values='0%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%20-2.2%200%200%200%201.25'/%3E%0A%3C/filter%3E%0A%3Cfilter%20id='w'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%0A%20%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.006%200.01'%20numOctaves='3'%20seed='41'%20stitchTiles='stitch'/%3E%0A%20%3CfeColorMatrix%20values='0%200%200%200%200.5%20%200%200%200%200%200.38%20%200%200%200%200%200.27%20%203.2%200%200%200%20-1.9'/%3E%0A%3C/filter%3E%0A%3Cfilter%20id='g'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%0A%20%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='1.1'%20numOctaves='1'%20seed='8'%20stitchTiles='stitch'/%3E%0A%20%3CfeColorMatrix%20values='0%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%200%200%200%201.6%20-0.75'/%3E%0A%3C/filter%3E%0A%3Cfilter%20id='h'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%0A%20%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.9'%20numOctaves='1'%20seed='19'%20stitchTiles='stitch'/%3E%0A%20%3CfeColorMatrix%20values='0%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%200%200%200%201.6%20-0.7'/%3E%0A%3C/filter%3E%0A%3Crect%20width='720'%20height='720'%20fill='%231a1e22'/%3E%0A%3Crect%20width='720'%20height='720'%20filter='url%28%23m%29'%20opacity='.5'/%3E%0A%3Crect%20width='720'%20height='720'%20filter='url%28%23t%29'%20opacity='.8'/%3E%0A%3Crect%20width='720'%20height='720'%20filter='url%28%23w%29'%20opacity='.09'/%3E%0A%3Crect%20width='720'%20height='720'%20filter='url%28%23g%29'%20opacity='.07'/%3E%0A%3Crect%20width='720'%20height='720'%20filter='url%28%23h%29'%20opacity='.22'/%3E%0A%3C/svg%3E%0A") 0 0/720px 720px repeat,
+      url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='800'%3E%0A%3Cfilter%20id='c'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.0016%200.0026'%20numOctaves='3'%20seed='23'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%200.62%20%200%200%200%200%200.66%20%200%200%200%200%200.7%20%201.1%200%200%200%20-0.42'/%3E%3C/filter%3E%0A%3Cfilter%20id='d'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.0022%200.0034'%20numOctaves='3'%20seed='71'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%20-1.1%200%200%200%200.62'/%3E%3C/filter%3E%0A%3Cfilter%20id='g'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%20color-interpolation-filters='sRGB'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.75'%20numOctaves='2'%20seed='9'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%200%200%200%201.3%20-0.6'/%3E%3C/filter%3E%0A%3Crect%20width='800'%20height='800'%20fill='%231b1f23'/%3E%0A%3Crect%20width='800'%20height='800'%20filter='url%28%23d%29'%20opacity='.45'/%3E%0A%3Crect%20width='800'%20height='800'%20filter='url%28%23c%29'%20opacity='.2'/%3E%0A%3Crect%20width='800'%20height='800'%20filter='url%28%23g%29'%20opacity='.045'/%3E%0A%3C/svg%3E%0A") 0 0/800px 800px repeat,
       var(--bg);background-attachment:fixed}
   html[data-theme="classic"] h1,html[data-theme="classic"] h2,html[data-theme="classic"] h3,
   html[data-theme="classic"] .brand,html[data-theme="classic"] .year-big{font-family:"Playfair Display",Georgia,"Times New Roman",serif;letter-spacing:.01em}
@@ -638,7 +654,6 @@
         </details>
       </div>
     </div>
-    <div class="play-spacer" aria-hidden="true"></div>
       <div class="panel" id="device-box" style="display:none;max-width:420px">
         <p><b id="dev-title">Spotify ist auf dem Handy gerade nicht aktiv.</b></p>
         <p class="small muted" id="dev-text">Tippe auf „Spotify öffnen“ und wechsle danach wieder hierher zurück – der Song startet dann automatisch.</p>
@@ -1843,7 +1858,7 @@ function openCreate() {
 /* =========================================================
    Design-Umschalter (rein kosmetisch – Karten & Spielfunktion unverändert)
    ========================================================= */
-const APP_VERSION = '2.3';
+const APP_VERSION = '2.4';
 const TAGLINES = { standard: 'Hör rein. Rate das Jahr. Bau deine Zeitleiste.', classic: 'Hör hin. Erkenne das Werk. Ordne die Epoche.' };
 function currentTheme() { return document.documentElement.dataset.theme === 'classic' ? 'classic' : 'standard'; }
 function setTheme(t) {
@@ -2067,6 +2082,117 @@ function turntableSVG(idp) {
 </svg>`;
 }
 
+/* Tuba (Vorderansicht) – lokales Feld 0..210 × 0..330 */
+function tubaSVG(idp) {
+  const tube = (d, w) => `<path d="${d}" fill="none" stroke="#5e3f0f" stroke-width="${w + 2.5}" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${d}" fill="none" stroke="url(#${idp}b)" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${d}" fill="none" stroke="#fff6d2" stroke-opacity=".55" stroke-width="${Math.max(1.2, w * .18)}" stroke-linecap="round" transform="translate(-${w * .18} -${w * .12})"/>`;
+  return `<svg viewBox="0 0 210 330" aria-hidden="true">
+  <defs>
+    <linearGradient id="${idp}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8c"/><stop offset=".45" stop-color="#d7a945"/><stop offset="1" stop-color="#8a5f18"/></linearGradient>
+    <linearGradient id="${idp}bell" x1="0" x2="1"><stop offset="0" stop-color="#8a5f18"/><stop offset=".3" stop-color="#e8c167"/><stop offset=".55" stop-color="#fff0b8"/><stop offset=".75" stop-color="#d4a23c"/><stop offset="1" stop-color="#7a5214"/></linearGradient>
+    <radialGradient id="${idp}in" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#3b2405"/><stop offset=".7" stop-color="#8a5f18"/><stop offset="1" stop-color="#d7a945"/></radialGradient>
+  </defs>
+  <ellipse cx="112" cy="322" rx="70" ry="7" fill="rgba(0,0,0,.35)"/>
+  <!-- großer Bogen unten -->
+  ${tube('M126 150 L126 262 C126 312 62 314 62 262 L62 206', 24)}
+  <!-- Mundrohr und Mundstück -->
+  ${tube('M74 176 C52 170 36 150 34 120 C33 104 40 92 52 90', 7)}
+  <path d="M52 90 l10 -4 l2 5 l-10 4 z" fill="#d7a945" stroke="#5e3f0f" stroke-width="1"/>
+  <ellipse cx="66" cy="87" rx="6" ry="3.4" fill="#e8c167" stroke="#5e3f0f" stroke-width="1"/>
+  <!-- Ventilzüge -->
+  ${tube('M76 216 C40 222 30 252 52 262 C70 270 84 250 84 236', 7)}
+  ${tube('M92 214 C92 246 110 252 116 236', 6)}
+  <!-- Ventile -->
+  ${[74, 86, 98, 110].map((x, i) => `
+    <rect x="${x - 5}" y="168" width="10" height="50" rx="3" fill="url(#${idp}b)" stroke="#5e3f0f" stroke-width="1.2"/>
+    <rect x="${x - 6}" y="164" width="12" height="7" rx="2" fill="#c4c0b6" stroke="#5c5850" stroke-width="1"/>
+    <line x1="${x}" y1="164" x2="${x}" y2="150" stroke="#b9b4aa" stroke-width="2.2"/>
+    <ellipse class="t-key t-key${i}" cx="${x}" cy="149" rx="5.2" ry="2.8" fill="#f3efe6" stroke="#8a857b" stroke-width="1"/>`).join('')}
+  <!-- Schallbecher -->
+  <path d="M46 30 C54 72 100 96 108 150 L144 150 C152 96 198 72 206 30 Z" fill="url(#${idp}bell)" stroke="#5e3f0f" stroke-width="2"/>
+  <ellipse cx="126" cy="30" rx="80" ry="17" fill="url(#${idp}bell)" stroke="#5e3f0f" stroke-width="2"/>
+  <ellipse class="t-bellin" cx="126" cy="31" rx="70" ry="12" fill="url(#${idp}in)"/>
+  <path d="M60 40 C70 70 96 92 106 140" fill="none" stroke="#fff6d2" stroke-opacity=".6" stroke-width="3.5" stroke-linecap="round"/>
+</svg>`;
+}
+
+/* Klavier (Schrägansicht von links vorne: Tasten und Seite sichtbar) – lokales Feld 0..280 × 0..300 */
+function pianoSVG(idp) {
+  // Tastatur-Oberseite: hintere Kante B0→B1, vordere Kante F0→F1
+  const B0 = [86, 168], B1 = [252, 182], F0 = [62, 196], F1 = [236, 212];
+  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  const N = 24;
+  let white = '', black = '';
+  for (let i = 1; i < N; i++) {
+    const t = i / N, a = lerp(B0, B1, t), b = lerp(F0, F1, t);
+    white += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="#9c9486" stroke-width=".7"/>`;
+  }
+  const pat = [1, 1, 0, 1, 1, 1, 0];   // schwarze Taste rechts neben weißer Taste?
+  for (let i = 0; i < N - 1; i++) {
+    if (!pat[i % 7]) continue;
+    const t0 = (i + 1 - .3) / N, t1 = (i + 1 + .3) / N;
+    const a0 = lerp(B0, B1, t0), a1 = lerp(B0, B1, t1);
+    const c0 = lerp(a0, lerp(F0, F1, t0), .58), c1 = lerp(a1, lerp(F0, F1, t1), .58);
+    black += `<path class="p-key" style="animation-delay:${(i * .37 % 2).toFixed(2)}s" d="M${a0.join(' ')} L${a1.join(' ')} L${c1.join(' ')} L${c0.join(' ')} Z" fill="#141010"/>`;
+  }
+  return `<svg viewBox="0 0 280 300" aria-hidden="true">
+  <defs>
+    <linearGradient id="${idp}f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b3b20"/><stop offset=".55" stop-color="#4a2714"/><stop offset="1" stop-color="#2c160a"/></linearGradient>
+    <linearGradient id="${idp}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a1409"/><stop offset="1" stop-color="#4b2a17"/></linearGradient>
+    <linearGradient id="${idp}t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c4a2b"/><stop offset="1" stop-color="#5a321b"/></linearGradient>
+    <linearGradient id="${idp}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ea"/><stop offset="1" stop-color="#e2d9c6"/></linearGradient>
+    <linearGradient id="${idp}g" x1="0" x2="1"><stop offset="0" stop-color="#a87c2a"/><stop offset=".5" stop-color="#f6dc8e"/><stop offset="1" stop-color="#a87c2a"/></linearGradient>
+  </defs>
+  <ellipse cx="150" cy="290" rx="120" ry="9" fill="rgba(0,0,0,.35)"/>
+  <!-- Oberseite und Seite des Gehäuses -->
+  <path d="M40 22 L86 30 L252 48 L210 40 Z" fill="url(#${idp}t)" stroke="#1d0e06" stroke-width="1"/>
+  <path d="M40 22 L86 30 L86 278 L40 262 Z" fill="url(#${idp}s)" stroke="#1d0e06" stroke-width="1"/>
+  <!-- Vorderseite -->
+  <path d="M86 30 L252 48 L252 282 L86 278 Z" fill="url(#${idp}f)" stroke="#1d0e06" stroke-width="1.2"/>
+  <path d="M100 48 L238 63 L238 150 L100 142 Z" fill="none" stroke="rgba(255,220,170,.18)" stroke-width="2"/>
+  <path d="M112 60 L226 72 L226 138 L112 131 Z" fill="rgba(0,0,0,.12)"/>
+  <!-- Notenpult -->
+  <path d="M118 124 L222 134 L226 152 L114 143 Z" fill="#3a1e0e" stroke="#1d0e06" stroke-width="1"/>
+  <path d="M132 112 L206 120 L204 134 L130 127 Z" fill="#f4ecd8" opacity=".9"/>
+  <path d="M138 116 l60 6 M138 121 l60 6 M138 126 l52 5" stroke="#6b5b4a" stroke-width=".6"/>
+  <!-- Tastenklappe (Rückwand über den Tasten) -->
+  <path d="M86 156 L252 170 L252 182 L86 168 Z" fill="#2b150a"/>
+  <!-- Tastenbett: Seitenwangen -->
+  <path d="M86 156 L62 184 L62 206 L86 178 Z" fill="#3a1e0e" stroke="#1d0e06" stroke-width="1"/>
+  <!-- Tasten -->
+  <path d="M${B0.join(' ')} L${B1.join(' ')} L${F1.join(' ')} L${F0.join(' ')} Z" fill="url(#${idp}k)" stroke="#7a7062" stroke-width=".8"/>
+  ${white}${black}
+  <!-- Vorderleiste unter den Tasten -->
+  <path d="M${F0.join(' ')} L${F1.join(' ')} L236 222 L62 206 Z" fill="#2a1409"/>
+  <path d="M236 212 L252 182 L252 194 L236 222 Z" fill="#3a1e0e"/>
+  <!-- unteres Feld -->
+  <path d="M104 226 L238 236 L238 270 L104 266 Z" fill="none" stroke="rgba(255,220,170,.16)" stroke-width="2"/>
+  <!-- Pedale -->
+  ${[150, 166, 182].map(x => `<path d="M${x} 270 l8 .6 l-2 10 l-8 -.6 z" fill="url(#${idp}g)"/>`).join('')}
+  <!-- Beine unter der Tastatur -->
+  <path d="M64 206 L70 206 L72 272 L66 274 Z" fill="#2a1409"/>
+  <path d="M226 220 L234 221 L236 280 L228 280 Z" fill="#2a1409"/>
+  <!-- Glanzlicht -->
+  <path d="M96 40 L150 46" stroke="rgba(255,235,205,.35)" stroke-width="2" stroke-linecap="round"/>
+</svg>`;
+}
+
+/* Klassik-Szene: Klavier links, Cello Mitte, Tuba rechts – Feld 0..660 × 0..650 */
+const SCENE_SRC = [              // Austrittsstellen der Noten (Koordinaten der Szene 660×650) + Flugrichtung
+  [282, 421, -1], [378, 421, 1],   // Cello: F-Löcher
+  [104, 330, -1], [188, 342, 1],   // Klavier: Deckel oben
+  [560, 296, 1], [600, 296, 1]     // Tuba: Schallbecher
+];
+function classicSceneSVG(idp) {
+  const nest = (svg, x, y, w, h) => svg.replace('<svg ', `<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
+  return `<svg viewBox="0 0 660 650" aria-hidden="true">
+  <g class="sc-piano">${nest(pianoSVG(idp + 'p'), -4, 300, 270, 290)}</g>
+  <g class="sc-tuba">${nest(tubaSVG(idp + 't'), 452, 270, 210, 330)}</g>
+  <g class="sc-cello">${nest(celloSVG(idp + 'c'), 220, 0, 220, 650)}</g>
+</svg>`;
+}
+
 /* Noten, die beim Abspielen aus den F-Löchern aufsteigen */
 const NOTE_SVGS = [
   '<svg viewBox="0 0 26 34"><ellipse cx="9" cy="27" rx="7.5" ry="5.6" transform="rotate(-22 9 27)" fill="currentColor"/><rect x="14.6" y="3" width="2.6" height="24" rx="1.2" fill="currentColor"/><path d="M16 3 C20 6 25 8 23 16 C22 11 19 10 16 10 Z" fill="currentColor"/></svg>',
@@ -2075,15 +2201,16 @@ const NOTE_SVGS = [
 ];
 const NOTE_COLORS = ['#f2d79b', '#ffe7bd', '#e0b56e', '#f4e9dc'];
 let noteTimer = null, noteSide = 0;
+let noteIdx = 0;
 function emitNote() {
   const st = $('cello-stage'); if (!st || st.offsetParent === null) return;
-  if (st.querySelectorAll('.note-fly').length > 14) return;
-  noteSide = 1 - noteSide;
+  if (st.querySelectorAll('.note-fly').length > 18) return;
+  const W = st.clientWidth, H = st.clientHeight, sc = Math.min(W / 660, H / 650);
+  const ox = (W - 660 * sc) / 2, oy = (H - 650 * sc) / 2;
+  const [sx, sy, dir] = SCENE_SRC[(noteIdx++ * 5 + ((Math.random() * 2) | 0)) % SCENE_SRC.length];
   const n = document.createElement('span'); n.className = 'note-fly';
-  const left = noteSide ? 71.5 : 28.5, top = 63 + Math.random() * 3.5;     // Position der F-Löcher (in % des Cellos)
-  const dir = noteSide ? 1 : -1;
-  n.style.cssText = `left:${left}%;top:${top}%;color:${NOTE_COLORS[(Math.random() * 4) | 0]};` +
-    `--dx:${dir * (40 + Math.random() * 70)}px;--dy:${-(130 + Math.random() * 120)}px;--rot:${dir * (10 + Math.random() * 30)}deg;--sc:${.9 + Math.random() * .5};--dur:${2.4 + Math.random() * 1.2}s`;
+  n.style.cssText = `left:${(ox + sx * sc).toFixed(1)}px;top:${(oy + sy * sc).toFixed(1)}px;color:${NOTE_COLORS[(Math.random() * 4) | 0]};` +
+    `--dx:${dir * (25 + Math.random() * 55)}px;--dy:${-(110 + Math.random() * 110)}px;--rot:${dir * (10 + Math.random() * 30)}deg;--sc:${.8 + Math.random() * .45};--dur:${2.3 + Math.random() * 1.2}s`;
   n.innerHTML = NOTE_SVGS[(Math.random() * NOTE_SVGS.length) | 0];
   n.addEventListener('animationend', () => n.remove());
   st.appendChild(n);
@@ -2093,11 +2220,11 @@ function setCelloPlaying(on) {
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   on = on && currentTheme() === 'classic';
   st.classList.toggle('playing', on);
-  if (on && !noteTimer && !reduce) { emitNote(); noteTimer = setInterval(emitNote, 420); }
+  if (on && !noteTimer && !reduce) { emitNote(); noteTimer = setInterval(emitNote, 300); }
   if (!on && noteTimer) { clearInterval(noteTimer); noteTimer = null; }
 }
 function initTheme() {
-  $('cello-stage').insertAdjacentHTML('beforeend', celloSVG('cs'));
+  $('cello-stage').insertAdjacentHTML('beforeend', classicSceneSVG('cs'));
   $('hero-cello').innerHTML = celloSVG('hc');
   $('sp-cello').innerHTML = celloSVG('sc');
   $('turntable').innerHTML = turntableSVG('tt');
