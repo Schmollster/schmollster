@@ -468,6 +468,21 @@
   .icon-opt .none{width:30px;height:36px;display:grid;place-items:center;font-size:22px;color:var(--muted)}
   .icon-opt.sel{--icon-bg:#3a1f4a;background:#3a1f4a;border-color:var(--pink);box-shadow:0 0 0 1px var(--pink) inset}
   .icon-opt:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+
+  .cello-stage{cursor:pointer;-webkit-user-select:none;user-select:none}
+  .cs-scene{position:absolute;inset:0;transform-origin:50% 62%}
+  .cs-scene:not(.on):not(.pop-out){visibility:hidden;pointer-events:none}
+  .cs-scene > svg{width:100%;height:100%;display:block}
+  .cs-scene.pop-out{animation:cspopout .23s cubic-bezier(.5,0,.9,.4) forwards}
+  .cs-scene.pop-in{animation:cspopin .48s cubic-bezier(.2,1.5,.45,1) both}
+  @keyframes cspopout{0%{transform:scale(1);opacity:1}30%{transform:scale(1.05);opacity:1}100%{transform:scale(.2);opacity:0}}
+  @keyframes cspopin{0%{transform:scale(.2);opacity:0}60%{opacity:1}100%{transform:scale(1);opacity:1}}
+  .cello-stage.playing .o-halo{animation:orghalo 2.4s ease-in-out infinite alternate}
+  @keyframes orghalo{from{opacity:.6}to{opacity:1}}
+  .cello-stage.playing .o-flame{animation:orgflame .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+  @keyframes orgflame{from{transform:scaleY(.92)}to{transform:scaleY(1.08)}}
+  #cello-stage .note-fly{filter:drop-shadow(0 0 1.2px #2a1704) drop-shadow(0 1px 2.5px rgba(20,10,4,.9))}
+  @media (prefers-reduced-motion: reduce){.cs-scene.pop-out,.cs-scene.pop-in{animation-duration:.01s}}
 </style>
 </head>
 <body>
@@ -647,7 +662,7 @@
     <div class="stage-visual">
       <div class="disc" id="disc"></div>
       <div class="turntable" id="turntable" aria-hidden="true"></div>
-      <div class="cello-stage" id="cello-stage" aria-hidden="true"><div class="cello-shadow"></div></div>
+      <div class="cello-stage" id="cello-stage" role="button" aria-label="Bild wechseln: Orgel oder Instrumente"><div class="cello-shadow"></div></div>
       <div class="globe-stage" id="globe-stage" aria-hidden="true"></div>
     </div>
     <div class="status" id="play-status">Scanne die Rückseite einer Karte.</div>
@@ -1833,11 +1848,12 @@ function wire() {
   document.addEventListener('click', e => {
     if (!autoFs() || isFs() || fsOptOut) return;
     if (e.target.closest('#btn-fs,#btn-fs-top,#redirect-uri,a[href],[data-nofs]')) return;
-    enterFs();
+    e.schmFs = true; enterFs();
   }, true);
   $('autofs').checked = autoFs();
   $('autofs').onchange = () => store.set('hs_autofs', $('autofs').checked);
   if (!fsSupported()) $('fs-setting').style.display = 'none';
+  $('cello-stage').addEventListener('click', e => { if (e.schmFs || $('reveal-wrap').open) return; toggleClassicScene(); });
   $('go-create').onclick = openCreate;
   $('last-set').onclick = renderReview;
   $('btn-load').onclick = loadPlaylist;
@@ -1888,7 +1904,7 @@ function openCreate() {
 /* =========================================================
    Design-Umschalter (rein kosmetisch – Karten & Spielfunktion unverändert)
    ========================================================= */
-const APP_VERSION = '2.6';
+const APP_VERSION = '2.7';
 const TAGLINES = { standard: 'Hör rein. Rate das Jahr. Bau deine Zeitleiste.', classic: 'Hör hin. Erkenne das Werk. Ordne die Epoche.' };
 function currentTheme() { return document.documentElement.dataset.theme === 'classic' ? 'classic' : 'standard'; }
 function setTheme(t) {
@@ -2276,6 +2292,335 @@ function classicSceneSVG(idp) {
 </svg>`;
 }
 
+/* Barockorgel nach dem Vorbild der Hauptorgel im Passauer Dom St. Stephan
+   viewBox 0 0 600 640 – linke Hälfte wird gespiegelt, Mitte separat */
+function organSVG(idp) {
+  const f = n => +n.toFixed(1);
+  const G = 'url(#' + idp + 'gold)', GH = 'url(#' + idp + 'goldh)', W = 'url(#' + idp + 'wood)', WD = 'url(#' + idp + 'woodd)';
+  const OL = '#4a2e08'; // Gold-Kontur
+  // ---------- Pfeife ----------
+  const pipe = (x, w, top, mouth, foot, shade = 0, grad = 'pipe') => {
+    const lipH = w * .62, cx = x + w / 2;
+    let s = `<g class="o-pipe">`;
+    s += `<rect x="${f(x)}" y="${f(top)}" width="${f(w)}" height="${f(mouth - top)}" fill="url(#${idp}${grad})"/>`;
+    s += `<ellipse cx="${f(cx)}" cy="${f(top)}" rx="${f(w / 2)}" ry="${f(w * .16)}" fill="#2b2d31" stroke="#d9dde2" stroke-width=".6"/>`;
+    // Fuß (Kegel)
+    const fy = mouth + w * .12;
+    s += `<path d="M${f(x)} ${f(fy)} L${f(x + w)} ${f(fy)} L${f(cx + w * .16)} ${f(foot)} L${f(cx - w * .16)} ${f(foot)} Z" fill="url(#${idp}${grad})"/>`;
+    s += `<path d="M${f(x)} ${f(fy)} L${f(x + w)} ${f(fy)}" stroke="#6a6e74" stroke-width=".7"/>`;
+    // Labium (Oberlabium, mandelförmig) und Aufschnitt
+    s += `<path d="M${f(x + w * .2)} ${f(mouth)} L${f(x + w * .2)} ${f(mouth - lipH * .45)} Q${f(cx)} ${f(mouth - lipH * 1.25)} ${f(x + w * .8)} ${f(mouth - lipH * .45)} L${f(x + w * .8)} ${f(mouth)} Z" fill="url(#${idp}pipelip)" stroke="#55585e" stroke-width=".5"/>`;
+    s += `<rect x="${f(x + w * .2)}" y="${f(mouth)}" width="${f(w * .6)}" height="${f(w * .12)}" fill="#141416"/>`;
+    s += `<path d="M${f(x + w * .2)} ${f(fy)} Q${f(cx)} ${f(fy + w * .45)} ${f(x + w * .8)} ${f(fy)}" fill="#8f9399" stroke="#55585e" stroke-width=".4"/>`;
+    s += `<circle class="n-src" data-dir="auto" cx="${f(cx)}" cy="${f(mouth - lipH * .3)}" r="1" fill="none"/>`;
+    if (shade) s += `<rect x="${f(x)}" y="${f(top)}" width="${f(w)}" height="${f(foot - top)}" fill="#000" opacity="${shade}"/>`;
+    return s + '</g>';
+  };
+  // Pfeifenfeld: n Pfeifen von x0 bis x1, Funktionen für Oberkante/Labium (t = 0..1)
+  const flat = (x0, x1, n, gap, topF, mouthF, foot, shadeF = () => 0, widthF = null) => {
+    let ws = [];
+    for (let i = 0; i < n; i++) ws.push(widthF ? widthF(n > 1 ? i / (n - 1) : .5) : 1);
+    const tot = ws.reduce((a, b) => a + b, 0), avail = x1 - x0 - gap * (n - 1);
+    let x = x0, s = '';
+    ws.forEach((wr, i) => {
+      const w = avail * wr / tot, t = n > 1 ? i / (n - 1) : .5;
+      s += pipe(x, w, topF(t), mouthF(t), foot, shadeF(t));
+      x += w + gap;
+    });
+    return s;
+  };
+  // ---------- Ornamente ----------
+  const scroll = (x, y, sc, rot = 0, flip = 1) =>
+    `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${flip * sc} ${sc})">
+      <path d="M0 0 C-7 -11 -3 -26 10 -30 C4 -21 6 -11 14 -7 Z" fill="${G}" stroke="${OL}" stroke-width="1"/>
+      <path d="M0 0 C0 -15 14 -23 26 -17 C36 -11 34 3 25 5 C18 6 15 -3 20 -7 C23 -9 27 -7 26 -4" fill="none" stroke="${OL}" stroke-width="5.4" stroke-linecap="round"/>
+      <path d="M0 0 C0 -15 14 -23 26 -17 C36 -11 34 3 25 5 C18 6 15 -3 20 -7 C23 -9 27 -7 26 -4" fill="none" stroke="${G}" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M3 -8 C6 -15 14 -19 22 -17" fill="none" stroke="#fff3c4" stroke-width=".9" opacity=".8"/>
+      <path d="M2 2 C8 10 18 10 22 6 C16 6 10 4 6 0 Z" fill="${G}" stroke="${OL}" stroke-width=".8"/>
+    </g>`;
+  const leafCluster = (x, y, sc, rot = 0) =>
+    `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})">` +
+    [-50, -20, 10, 40].map(a => `<path transform="rotate(${a})" d="M0 0 C-4 -5 -3 -12 0 -15 C3 -12 4 -5 0 0 Z" fill="${G}" stroke="${OL}" stroke-width=".7"/>`).join('') +
+    `<circle r="2.6" fill="${G}" stroke="${OL}" stroke-width=".6"/></g>`;
+  const vase = (x, y, sc) =>
+    `<g transform="translate(${x} ${y}) scale(${sc})">
+      <path d="M-9 0 L9 0 L7 -4 L-7 -4 Z" fill="${G}" stroke="${OL}" stroke-width=".8"/>
+      <path d="M-3 -4 L3 -4 L4 -9 L-4 -9 Z" fill="${G}" stroke="${OL}" stroke-width=".8"/>
+      <path d="M-4 -9 C-14 -11 -15 -24 -8 -29 L8 -29 C15 -24 14 -11 4 -9 Z" fill="${GH}" stroke="${OL}" stroke-width=".9"/>
+      <path d="M-11 -19 C-6 -17 6 -17 11 -19" fill="none" stroke="${OL}" stroke-width=".8"/>
+      <path d="M-14 -22 C-19 -22 -19 -14 -13 -15 M14 -22 C19 -22 19 -14 13 -15" fill="none" stroke="${G}" stroke-width="2"/>
+      <path d="M-9 -29 L9 -29 L7 -33 L-7 -33 Z" fill="${G}" stroke="${OL}" stroke-width=".8"/>
+      <path class="o-flame" d="M0 -33 C-9 -38 -8 -48 -2 -54 C-3 -48 2 -46 1 -52 C7 -46 9 -38 0 -33 Z" fill="${G}" stroke="${OL}" stroke-width=".8"/>
+      <path d="M-3 -24 C-3 -18 -1 -14 1 -12" fill="none" stroke="#fff3c4" stroke-width="1" opacity=".7"/>
+    </g>`;
+  // stehender/fliegender Engel (vergoldete Skulptur)
+  const angel = (x, y, sc, flip = 1, pose = 0) =>
+    `<g transform="translate(${x} ${y}) scale(${flip * sc} ${sc})">
+      <path d="M-4 -70 C-26 -84 -40 -78 -40 -58 C-38 -46 -30 -38 -24 -34 C-28 -44 -27 -50 -22 -52 C-24 -42 -18 -36 -12 -34 C-14 -44 -12 -52 -6 -56 Z" fill="${G}" stroke="${OL}" stroke-width="1"/>
+      <path d="M-34 -64 C-28 -60 -22 -60 -14 -62 M-34 -54 C-26 -52 -20 -52 -12 -55" fill="none" stroke="${OL}" stroke-width=".8"/>
+      <path d="M-15 0 C-13 -22 -12 -40 -7 -60 L8 -60 C11 -44 14 -24 20 -3 C10 2 -4 3 -15 0 Z" fill="${GH}" stroke="${OL}" stroke-width="1"/>
+      <path d="M-6 -54 C-8 -36 -6 -18 -9 -2 M2 -56 C3 -38 6 -20 6 -1 M8 -48 C10 -32 13 -18 15 -4" fill="none" stroke="${OL}" stroke-width=".8"/>
+      <path d="M-8 -60 C-9 -70 -6 -76 0 -77 C6 -76 9 -70 8 -60 Z" fill="${G}" stroke="${OL}" stroke-width="1"/>
+      <circle cx="0" cy="-84" r="7.4" fill="${G}" stroke="${OL}" stroke-width="1"/>
+      <path d="M-7 -86 C-7 -93 6 -95 8 -87 C5 -91 -3 -91 -7 -86 Z" fill="${G}" stroke="${OL}" stroke-width=".7"/>
+      ${pose === 0
+        ? `<path d="M6 -72 C14 -80 18 -92 20 -104" fill="none" stroke="${OL}" stroke-width="5.6" stroke-linecap="round"/><path d="M6 -72 C14 -80 18 -92 20 -104" fill="none" stroke="${G}" stroke-width="3.8" stroke-linecap="round"/>
+           <path d="M20 -104 L34 -118 L36 -114 L22 -101 Z" fill="${G}" stroke="${OL}" stroke-width=".8"/><circle cx="35" cy="-117" r="3.5" fill="${G}" stroke="${OL}" stroke-width=".8"/>`
+        : `<path d="M6 -70 C16 -66 22 -58 24 -50" fill="none" stroke="${OL}" stroke-width="5.6" stroke-linecap="round"/><path d="M6 -70 C16 -66 22 -58 24 -50" fill="none" stroke="${G}" stroke-width="3.8" stroke-linecap="round"/>
+           <path d="M18 -56 L34 -48 L30 -40 L16 -48 Z" fill="${G}" stroke="${OL}" stroke-width=".8"/>`}
+      <path d="M-6 -70 C-14 -62 -16 -54 -14 -46" fill="none" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><path d="M-6 -70 C-14 -62 -16 -54 -14 -46" fill="none" stroke="${G}" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M-4 -40 C0 -30 0 -20 -3 -10" fill="none" stroke="#fff3c4" stroke-width="1.1" opacity=".75"/>
+    </g>`;
+  // Putto (sitzend, kleiner Engel)
+  const putto = (x, y, sc, flip = 1) =>
+    `<g transform="translate(${x} ${y}) scale(${flip * sc} ${sc})">
+      <path d="M-2 -22 C-16 -32 -24 -26 -22 -16 C-20 -10 -14 -8 -10 -8 C-12 -14 -10 -18 -4 -18 Z" fill="${G}" stroke="${OL}" stroke-width=".8"/>
+      <path d="M-8 0 C-10 -8 -8 -18 0 -20 C8 -18 10 -8 8 0 C14 0 16 4 12 6 L-12 6 C-16 4 -14 0 -8 0 Z" fill="${GH}" stroke="${OL}" stroke-width=".9"/>
+      <circle cx="1" cy="-25" r="6" fill="${G}" stroke="${OL}" stroke-width=".9"/>
+      <path d="M5 -16 C12 -20 14 -26 16 -30" fill="none" stroke="${OL}" stroke-width="4" stroke-linecap="round"/><path d="M5 -16 C12 -20 14 -26 16 -30" fill="none" stroke="${G}" stroke-width="2.6" stroke-linecap="round"/>
+    </g>`;
+  const rosette = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${G}" stroke="${OL}" stroke-width=".7"/><circle cx="${x}" cy="${y}" r="${r * .45}" fill="#7a5414"/>`;
+  // Girlande (Gehänge) zwischen zwei Punkten
+  const swag = (x1, y1, x2, y2, sag) => {
+    let s = `<path d="M${x1} ${y1} Q${(x1 + x2) / 2} ${y1 + sag * 2} ${x2} ${y2}" fill="none" stroke="${OL}" stroke-width="7" stroke-linecap="round"/>`;
+    s += `<path d="M${x1} ${y1} Q${(x1 + x2) / 2} ${y1 + sag * 2} ${x2} ${y2}" fill="none" stroke="${G}" stroke-width="5" stroke-linecap="round"/>`;
+    for (let i = 1; i < 8; i++) {
+      const t = i / 8, x = (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * (x1 + x2) / 2 + t * t * x2, y = (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * (y1 + sag * 2) + t * t * y2;
+      s += leafCluster(f(x), f(y), .42, i * 37);
+    }
+    return s;
+  };
+  // Lambrequin (Behang mit Quasten) unter Gesimsen
+  const lambrequin = (x0, x1, y, h, curve = 0) => {
+    const n = Math.max(3, Math.round((x1 - x0) / 13)); let s = '', d = `M${x0} ${y}`;
+    for (let i = 0; i < n; i++) {
+      const a = x0 + (x1 - x0) * i / n, b = x0 + (x1 - x0) * (i + 1) / n, t = (i + .5) / n, dy = curve * 4 * t * (1 - t);
+      d += ` Q${f((a + b) / 2)} ${f(y + h + dy)} ${f(b)} ${f(y + curve * 4 * ((i + 1) / n) * (1 - (i + 1) / n))}`;
+      s += `<path d="M${f((a + b) / 2)} ${f(y + h * .7 + dy)} l-2 ${f(h * .55)} h4 Z" fill="${G}" stroke="${OL}" stroke-width=".5"/>`;
+    }
+    d += ` L${x1} ${y - 3} L${x0} ${y - 3} Z`;
+    return `<path d="${d}" fill="${GH}" stroke="${OL}" stroke-width=".8"/>` + s;
+  };
+  // Gesims (gerade): Architrav, Fries, Kranz
+  const cornice = (x0, x1, y, depth = 1) => {
+    const o = 6 * depth;
+    return `<rect x="${x0 - o}" y="${y - 12}" width="${x1 - x0 + 2 * o}" height="7" fill="${W}" stroke="#1d0f07" stroke-width=".6"/>
+      <rect x="${x0 - o - 2}" y="${y - 15}" width="${x1 - x0 + 2 * o + 4}" height="4" fill="${G}" stroke="${OL}" stroke-width=".6"/>
+      <rect x="${x0 - 2}" y="${y - 5}" width="${x1 - x0 + 4}" height="15" fill="url(#${idp}frieze)" stroke="${OL}" stroke-width=".6"/>
+      <rect x="${x0}" y="${y + 10}" width="${x1 - x0}" height="5" fill="${G}" stroke="${OL}" stroke-width=".6"/>`;
+  };
+  // geschwungenes Turmgesims (Rundturm in leichter Untersicht)
+  const towerCornice = (x0, x1, y, bulge) => {
+    const c = (x0 + x1) / 2, B = bulge;
+    return `<path d="M${x0 - 10} ${y - 18} Q${c} ${y - 18 + B} ${x1 + 10} ${y - 18} L${x1 + 12} ${y - 24} Q${c} ${y - 24 + B} ${x0 - 12} ${y - 24} Z" fill="${G}" stroke="${OL}" stroke-width=".7"/>
+      <path d="M${x0 - 8} ${y - 18} Q${c} ${y - 18 + B} ${x1 + 8} ${y - 18} L${x1 + 8} ${y - 8} Q${c} ${y - 8 + B} ${x0 - 8} ${y - 8} Z" fill="${W}" stroke="#1d0f07" stroke-width=".6"/>
+      <path d="M${x0 - 3} ${y - 8} Q${c} ${y - 8 + B} ${x1 + 3} ${y - 8} L${x1 + 3} ${y + 8} Q${c} ${y + 8 + B} ${x0 - 3} ${y + 8} Z" fill="url(#${idp}frieze)" stroke="${OL}" stroke-width=".6"/>
+      <path d="M${x0} ${y + 8} Q${c} ${y + 8 + B} ${x1} ${y + 8} L${x1} ${y + 13} Q${c} ${y + 13 + B} ${x0} ${y + 13} Z" fill="${G}" stroke="${OL}" stroke-width=".6"/>`;
+  };
+  // Holzpilaster mit vergoldetem Rankenwerk
+  const pilaster = (x, w, y0, y1) => {
+    let s = `<rect x="${x}" y="${y0}" width="${w}" height="${y1 - y0}" fill="${W}" stroke="#1d0f07" stroke-width=".6"/>
+      <rect x="${x + 2}" y="${y0 + 3}" width="${w - 4}" height="${y1 - y0 - 6}" fill="none" stroke="${G}" stroke-width="1"/>`;
+    for (let y = y0 + 14; y < y1 - 10; y += 22) s += leafCluster(x + w / 2, y, w / 26, (y % 44) ? 180 : 0);
+    return s;
+  };
+  // Doppeladler mit Krone (Wappen-Kartusche)
+  const eagle = (cx, cy, sc) => {
+    let s = `<g transform="translate(${cx} ${cy}) scale(${sc})">`;
+    // Flügel: Federfächer
+    [-1, 1].forEach(d => {
+      for (let k = 0; k < 7; k++) {
+        const a = -70 + k * 17, L = 44 - Math.abs(k - 2) * 3;
+        s += `<path transform="scale(${d} 1) translate(10 -6) rotate(${a + 90})" d="M0 0 C-5 -${L * .4} -4 -${L * .8} 0 -${L} C4 -${L * .8} 5 -${L * .4} 0 0 Z" fill="${GH}" stroke="${OL}" stroke-width=".9"/>`;
+      }
+      s += `<path transform="scale(${d} 1)" d="M8 -14 C22 -26 38 -30 52 -26 C42 -20 30 -14 14 -4 Z" fill="${G}" stroke="${OL}" stroke-width=".9"/>`;
+      // Hals + Kopf + Schnabel + Zunge
+      s += `<path transform="scale(${d} 1)" d="M3 -16 C6 -26 12 -34 18 -38 L24 -33 C18 -28 12 -20 9 -12 Z" fill="${G}" stroke="${OL}" stroke-width=".9"/>
+        <path transform="scale(${d} 1)" d="M16 -40 C18 -47 27 -48 30 -42 L37 -41 L31 -37 C29 -33 22 -32 18 -35 Z" fill="${G}" stroke="${OL}" stroke-width=".9"/>
+        <circle transform="scale(${d} 1)" cx="25" cy="-41" r="1.3" fill="${OL}"/>
+        <path transform="scale(${d} 1)" d="M20 -48 L22 -54 L25 -50 L28 -55 L29 -48 Z" fill="${G}" stroke="${OL}" stroke-width=".7"/>`;
+      // Fänge mit Schwert / Zepter
+      s += `<path transform="scale(${d} 1)" d="M8 22 C12 28 16 30 20 30" fill="none" stroke="${OL}" stroke-width="4.4" stroke-linecap="round"/><path transform="scale(${d} 1)" d="M8 22 C12 28 16 30 20 30" fill="none" stroke="${G}" stroke-width="2.8" stroke-linecap="round"/>`;
+    });
+    s += `<path d="M18 30 L44 4" stroke="${OL}" stroke-width="3.2"/><path d="M18 30 L44 4" stroke="#e9edf1" stroke-width="1.8"/><path d="M14 26 L22 34" stroke="${G}" stroke-width="3"/>
+      <path d="M-18 30 L-40 8" stroke="${OL}" stroke-width="3"/><path d="M-18 30 L-40 8" stroke="${G}" stroke-width="1.8"/><circle cx="-41" cy="7" r="3.4" fill="${G}" stroke="${OL}" stroke-width=".7"/>`;
+    // Schwanz
+    for (let k = -2; k <= 2; k++) s += `<path transform="translate(0 22) rotate(${k * 14})" d="M0 0 C-4 8 -3 16 0 22 C3 16 4 8 0 0 Z" fill="${GH}" stroke="${OL}" stroke-width=".8"/>`;
+    // Körper + Brustschild
+    s += `<path d="M-11 -14 C-14 0 -12 16 0 26 C12 16 14 0 11 -14 C6 -18 -6 -18 -11 -14 Z" fill="${G}" stroke="${OL}" stroke-width="1"/>
+      <path d="M-8 -8 L8 -8 L8 6 C8 14 3 18 0 20 C-3 18 -8 14 -8 6 Z" fill="#7d1d22" stroke="${OL}" stroke-width="1"/>
+      <path d="M-8 3 L8 3" stroke="#f2efe8" stroke-width="3.2"/>
+      <path d="M-8 -8 L8 -8 L8 6 C8 14 3 18 0 20 C-3 18 -8 14 -8 6 Z" fill="none" stroke="${G}" stroke-width="1.2"/>`;
+    // Reichskrone
+    s += `<g transform="translate(0 -60)">
+        <path d="M-16 8 L-18 -6 L-9 0 L0 -12 L9 0 L18 -6 L16 8 Z" fill="${G}" stroke="${OL}" stroke-width=".9"/>
+        <rect x="-17" y="6" width="34" height="6" rx="2" fill="${GH}" stroke="${OL}" stroke-width=".8"/>
+        <circle cx="-8" cy="9" r="1.6" fill="#b3202a"/><circle cx="0" cy="9" r="1.6" fill="#1f5fa8"/><circle cx="8" cy="9" r="1.6" fill="#b3202a"/>
+        <path d="M0 -12 L0 -20 M-3 -17 L3 -17" stroke="${OL}" stroke-width="2.6"/><path d="M0 -12 L0 -20 M-3 -17 L3 -17" stroke="${G}" stroke-width="1.4"/>
+        <path d="M-12 -2 C-6 -8 6 -8 12 -2" fill="none" stroke="${OL}" stroke-width=".8"/>
+      </g>`;
+    return s + '</g>';
+  };
+  // Strahlenkranz (Gloriole) im Bekrönungsfeld
+  const sunburst = (cx, cy, r) => {
+    let s = `<g class="o-sun">`;
+    for (let i = 0; i < 32; i++) {
+      const a = i * Math.PI * 2 / 32, L = i % 2 ? r * 1.55 : r * 2.1, w = .06;
+      s += `<path d="M${f(cx + Math.cos(a - w) * r * .8)} ${f(cy + Math.sin(a - w) * r * .8)} L${f(cx + Math.cos(a) * L)} ${f(cy + Math.sin(a) * L)} L${f(cx + Math.cos(a + w) * r * .8)} ${f(cy + Math.sin(a + w) * r * .8)} Z" fill="${G}" stroke="${OL}" stroke-width=".4"/>`;
+    }
+    return s + `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${GH}" stroke="${OL}" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="${r * .62}" fill="none" stroke="${OL}" stroke-width=".8"/>
+      <circle cx="${cx}" cy="${cy}" r="${r * .3}" fill="#fff3c4" stroke="${OL}" stroke-width=".6"/></g>`;
+  };
+
+  // =========================== LINKE HÄLFTE ===========================
+  let L = '';
+  // --- Außenfeld ---
+  L += `<rect x="24" y="332" width="74" height="236" fill="#140b06"/>`;
+  L += flat(28, 96, 9, 1.1, t => 352 - t * 18, t => 506 - t * 6, 562, t => .12 - t * .1);
+  L += `<path d="M24 334 L98 334 L98 ${334 + 0} L96 334 L96 336 ${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => { const x = 28 + i * 7.6 + 3.5; return `Q${f(x)} ${f(352 - i / 8 * 18 + 5)} ${f(x + 3.8)} 336`; }).join(' ')} L24 336 Z" fill="url(#${idp}openwork)" stroke="${OL}" stroke-width=".6"/>`;
+  L += cornice(24, 98, 320, 1);
+  L += vase(30, 304, .75) + vase(92, 304, .75) + angel(60, 304, .62, 1, 1);
+  L += pilaster(18, 8, 320, 570);
+  // --- Pilaster zwischen Außenfeld und Turm ---
+  L += pilaster(98, 14, 236, 572);
+  L += scroll(104, 300, .8, -10, 1) + scroll(104, 236, .9, 0, -1);
+  // --- linker Rundturm ---
+  L += `<rect x="112" y="196" width="86" height="372" fill="#120905"/>`;
+  L += flat(114, 196, 11, .9, t => 214 + 10 * Math.pow(2 * t - 1, 2), t => 474 + 8 * Math.pow(2 * t - 1, 2), 560,
+            t => .34 * Math.pow(Math.abs(2 * t - 1), 1.6), t => .55 + .45 * Math.cos((2 * t - 1) * 1.15));
+  L += `<path d="M112 196 L198 196 L198 220 Q155 196 112 220 Z" fill="url(#${idp}openwork)" stroke="${OL}" stroke-width=".6"/>`;
+  L += lambrequin(112, 198, 200, 14, 10);
+  L += towerCornice(112, 198, 186, 14);
+  // Turmhaube (Kuppel mit Goldrippen) und Bekrönung
+  L += `<path d="M102 164 C110 152 124 150 132 140 C142 128 140 118 148 112 L162 112 C170 118 168 128 178 140 C186 150 200 152 208 164 Q155 174 102 164 Z" fill="${W}" stroke="#1d0f07" stroke-width=".8"/>
+    <path d="M102 164 C110 152 124 150 132 140 C142 128 140 118 148 112 M208 164 C200 152 186 150 178 140 C168 128 170 118 162 112" fill="none" stroke="${G}" stroke-width="3"/>
+    <path d="M155 112 L155 170 M140 120 C138 134 128 146 124 168 M170 120 C172 134 182 146 186 168" fill="none" stroke="${G}" stroke-width="2"/>
+    <path d="M134 150 C142 140 150 140 155 146 C160 140 168 140 176 150" fill="none" stroke="${G}" stroke-width="1.6"/>
+    <path d="M150 128 C146 124 146 118 152 118 M160 128 C164 124 164 118 158 118" fill="none" stroke="${G}" stroke-width="1.4"/>`;
+  L += scroll(124, 132, .7, -30, -1) + scroll(186, 132, .7, 30, 1);
+  L += `<path d="M146 112 L164 112 L162 104 L148 104 Z" fill="${G}" stroke="${OL}" stroke-width=".7"/>`;
+  L += vase(155, 104, 1.05);
+  L += putto(104, 166, .8, -1) + putto(206, 166, .8, 1);
+  // Konsole unter dem Turm
+  L += `<path d="M108 568 Q155 604 202 568 Z" fill="${GH}" stroke="${OL}" stroke-width=".8"/>`;
+  L += scroll(140, 578, .55, 160, -1) + scroll(170, 578, .55, 200, 1) + leafCluster(155, 590, .8, 180);
+  // --- Zwischenfeld mit großem Engel ---
+  L += `<rect x="198" y="226" width="20" height="344" fill="${WD}" stroke="#1d0f07" stroke-width=".6"/>`;
+  L += `<rect x="201" y="232" width="14" height="332" fill="none" stroke="${G}" stroke-width="1"/>`;
+  L += `<path d="M196 300 L222 300 L218 292 L200 292 Z" fill="${G}" stroke="${OL}" stroke-width=".7"/>`;
+  L += angel(208, 292, .82, -1, 0);
+  L += swag(200, 318, 216, 318, 6);
+  for (let y = 336; y < 556; y += 20) L += leafCluster(208, y, .55, y % 40 ? 180 : 0);
+  L += scroll(206, 250, .7, -20, 1);
+  // Seitliche Akanthus-Ohren am Turm
+  L += scroll(110, 420, .9, -90, -1) + scroll(110, 470, .8, -110, -1);
+
+  // =========================== MITTE ===========================
+  let C = '';
+  // Rahmenpilaster
+  C += pilaster(218, 12, 120, 572) + pilaster(370, 12, 120, 572);
+  // oberes Mittelfeld
+  C += `<rect x="230" y="104" width="140" height="210" fill="#100804"/>`;
+  C += flat(232, 368, 17, .9, t => 120 + 18 * Math.pow(2 * t - 1, 2), t => 276 + 4 * Math.pow(2 * t - 1, 2), 308, t => .05 * Math.abs(2 * t - 1));
+  // Bogen mit Schleierwerk über den Pfeifen
+  C += `<path d="M228 150 Q300 70 372 150 L372 100 L228 100 Z" fill="url(#${idp}openwork)" stroke="${OL}" stroke-width=".7"/>`;
+  C += `<path d="M228 150 Q300 70 372 150" fill="none" stroke="${OL}" stroke-width="7"/><path d="M228 150 Q300 70 372 150" fill="none" stroke="${GH}" stroke-width="5"/>`;
+  C += lambrequin(236, 364, 110, 10, 0).replace(/^/, `<g transform="translate(0 0)">`) + '</g>';
+  // Bekrönung: gesprengter Giebel, Gloriole, Krone
+  C += `<path d="M214 104 C214 70 246 48 270 44 L270 60 C252 64 236 80 236 104 Z" fill="${W}" stroke="#1d0f07" stroke-width=".8"/>
+    <path d="M386 104 C386 70 354 48 330 44 L330 60 C348 64 364 80 364 104 Z" fill="${W}" stroke="#1d0f07" stroke-width=".8"/>
+    <path d="M214 104 C214 70 246 48 270 44 M386 104 C386 70 354 48 330 44" fill="none" stroke="${G}" stroke-width="3"/>
+    <rect x="208" y="100" width="184" height="9" fill="${W}" stroke="#1d0f07" stroke-width=".6"/><rect x="206" y="97" width="188" height="4" fill="${G}" stroke="${OL}" stroke-width=".6"/>
+    <rect x="212" y="109" width="176" height="4" fill="${G}" stroke="${OL}" stroke-width=".6"/>`;
+  C += sunburst(300, 66, 16);
+  C += scroll(262, 60, .8, -40, -1) + scroll(338, 60, .8, 40, 1);
+  C += `<g transform="translate(300 30)"><path d="M-12 6 L-13 -4 L-6 1 L0 -8 L6 1 L13 -4 L12 6 Z" fill="${G}" stroke="${OL}" stroke-width=".8"/><rect x="-13" y="5" width="26" height="5" rx="2" fill="${GH}" stroke="${OL}" stroke-width=".7"/><path d="M0 -8 L0 -15 M-3 -12 L3 -12" stroke="${G}" stroke-width="2"/></g>`;
+  C += angel(236, 98, .55, -1, 1) + angel(364, 98, .55, 1, 1);
+  // Gesims unter dem oberen Feld
+  C += `<rect x="224" y="306" width="152" height="10" fill="${W}" stroke="#1d0f07" stroke-width=".6"/><rect x="222" y="304" width="156" height="4" fill="${G}" stroke="${OL}" stroke-width=".6"/>`;
+  // Wappenkartusche (Holzschild mit Goldrahmen)
+  C += `<path d="M252 318 C246 336 246 372 258 392 L342 392 C354 372 354 336 348 318 Z" fill="${WD}" stroke="${OL}" stroke-width="1"/>
+    <path d="M252 318 C246 336 246 372 258 392 L342 392 C354 372 354 336 348 318" fill="none" stroke="${G}" stroke-width="3"/>`;
+  C += scroll(246, 340, .8, -100, -1) + scroll(354, 340, .8, 100, 1) + scroll(254, 392, .7, 200, -1) + scroll(346, 392, .7, 160, 1);
+  C += eagle(300, 362, .78);
+  C += swag(228, 330, 252, 360, 10) + swag(372, 330, 348, 360, 10);
+  // unteres Mittelfeld
+  C += `<rect x="234" y="406" width="132" height="162" fill="#100804"/>`;
+  C += flat(238, 362, 17, .9, t => 432 - 10 * Math.pow(2 * t - 1, 2), t => 520 - 3 * Math.pow(2 * t - 1, 2), 562, t => .06 * Math.abs(2 * t - 1));
+  C += `<path d="M234 404 L366 404 L366 432 Q300 452 234 432 Z" fill="url(#${idp}openwork)" stroke="${OL}" stroke-width=".7"/>`;
+  C += swag(236, 410, 300, 418, 14) + swag(300, 418, 364, 410, 14);
+  C += leafCluster(300, 426, 1.1, 180) + `<path d="M296 430 L304 430 L300 446 Z" fill="${G}" stroke="${OL}" stroke-width=".6"/>`;
+  C += angel(232, 470, .5, -1, 1) + angel(368, 470, .5, 1, 1);
+  // Mittelkonsole unten
+  C += `<path d="M268 570 L332 570 C330 590 316 604 300 610 C284 604 270 590 268 570 Z" fill="${GH}" stroke="${OL}" stroke-width=".9"/>`;
+  C += scroll(282, 578, .55, 180, 1) + scroll(318, 578, .55, 180, -1) + rosette(300, 592, 5);
+
+  // =========================== SOCKEL (ganze Breite) ===========================
+  let B = `<rect x="12" y="566" width="576" height="30" fill="${W}" stroke="#1d0f07" stroke-width=".7"/>
+    <rect x="10" y="563" width="580" height="5" fill="${G}" stroke="${OL}" stroke-width=".6"/>
+    <rect x="16" y="572" width="568" height="18" fill="url(#${idp}frieze)" stroke="${OL}" stroke-width=".5"/>
+    <rect x="12" y="594" width="576" height="5" fill="${G}" stroke="${OL}" stroke-width=".6"/>
+    <path d="M18 599 L582 599 L574 612 L26 612 Z" fill="${WD}" stroke="#1d0f07" stroke-width=".6"/>`;
+  [40, 100, 155, 208, 392, 445, 500, 560].forEach(x => B += rosette(x, 581, 4.2));
+
+  const anchors = '';
+
+  return `<svg viewBox="0 0 600 640" aria-hidden="true" class="organ">
+  <defs>
+    <linearGradient id="${idp}pipe" x1="0" x2="1"><stop offset="0" stop-color="#55585e"/><stop offset=".14" stop-color="#9da1a7"/><stop offset=".33" stop-color="#e6e9ec"/><stop offset=".43" stop-color="#ffffff"/><stop offset=".56" stop-color="#c3c7cc"/><stop offset=".8" stop-color="#868a90"/><stop offset="1" stop-color="#46484d"/></linearGradient>
+    <linearGradient id="${idp}pipelip" x1="0" x2="1"><stop offset="0" stop-color="#6d7177"/><stop offset=".4" stop-color="#d4d8dc"/><stop offset=".6" stop-color="#9ea2a8"/><stop offset="1" stop-color="#55585e"/></linearGradient>
+    <linearGradient id="${idp}gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".3" stop-color="#e9c45c"/><stop offset=".65" stop-color="#b8872b"/><stop offset="1" stop-color="#7a5214"/></linearGradient>
+    <linearGradient id="${idp}goldh" x1="0" x2="1"><stop offset="0" stop-color="#8a5f18"/><stop offset=".35" stop-color="#e3bb52"/><stop offset=".5" stop-color="#fff0b0"/><stop offset=".7" stop-color="#c8962f"/><stop offset="1" stop-color="#7a5214"/></linearGradient>
+    <linearGradient id="${idp}wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4329"/><stop offset=".45" stop-color="#4f2d1b"/><stop offset="1" stop-color="#2e180d"/></linearGradient>
+    <linearGradient id="${idp}woodd" x1="0" x2="1"><stop offset="0" stop-color="#2e180d"/><stop offset=".5" stop-color="#5a341f"/><stop offset="1" stop-color="#2e180d"/></linearGradient>
+    <pattern id="${idp}openwork" width="22" height="18" patternUnits="userSpaceOnUse">
+      <rect width="22" height="18" fill="#c9962f"/><rect width="22" height="6" fill="#e6c160" opacity=".6"/>
+      <path d="M2 15 C1 7 9 4 11 9 C12 12 8 13 7 11 M20 15 C21 7 13 4 11 9" fill="none" stroke="#2a1704" stroke-width="2"/>
+      <path d="M2 15 C1 7 9 4 11 9 M20 15 C21 7 13 4 11 9" fill="none" stroke="#fff0b0" stroke-width=".7" opacity=".8" transform="translate(-.6 -.6)"/>
+      <circle cx="11" cy="2" r="1.4" fill="#2a1704"/>
+    </pattern>
+    <pattern id="${idp}frieze" width="16" height="15" patternUnits="userSpaceOnUse">
+      <rect width="16" height="15" fill="#b5852a"/>
+      <path d="M0 12 C4 2 12 2 16 12" fill="none" stroke="#3a2306" stroke-width="1.6"/>
+      <path d="M8 4 C6 7 6 10 8 12 C10 10 10 7 8 4 Z" fill="#f3d27a" stroke="#3a2306" stroke-width=".6"/>
+      <path d="M0 3 L16 3" stroke="#f3d27a" stroke-width=".6" opacity=".7"/>
+    </pattern>
+    <linearGradient id="${idp}shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="${idp}halo" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#f2c96b" stop-opacity=".22"/><stop offset="1" stop-color="#f2c96b" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse class="o-halo" cx="300" cy="330" rx="320" ry="320" fill="url(#${idp}halo)"/>
+  <ellipse cx="300" cy="618" rx="290" ry="12" fill="#000" opacity=".45"/>
+  <g class="o-case">
+    ${B}
+    <g>${L}</g>
+    <g transform="translate(600 0) scale(-1 1)">${L}</g>
+    ${C}
+  </g>
+  <rect class="o-shine" x="-120" y="90" width="90" height="480" fill="url(#${idp}shine)" opacity="0"/>
+  ${anchors}
+</svg>`;
+}
+
+
+/* Klassik-Bühne: Orgel und Instrumenten-Trio, Antippen wechselt mit Pop-Effekt */
+const classicScene = () => store.get('hs_classic_scene', 'organ') === 'trio' ? 'trio' : 'organ';
+let sceneBusy = false;
+function renderClassicScene() {
+  document.querySelectorAll('#cello-stage .cs-scene').forEach(el => el.classList.toggle('on', el.dataset.scene === classicScene()));
+}
+function toggleClassicScene() {
+  if (sceneBusy) return;
+  const st = $('cello-stage'), cur = st.querySelector('.cs-scene.on'), next = st.querySelector('.cs-scene:not(.on)');
+  if (!cur || !next) return;
+  sceneBusy = true;
+  store.set('hs_classic_scene', next.dataset.scene);
+  cur.classList.add('pop-out');
+  setTimeout(() => {
+    cur.classList.remove('on', 'pop-out');
+    next.classList.add('on', 'pop-in');
+    setTimeout(() => { next.classList.remove('pop-in'); sceneBusy = false; }, 480);
+  }, 230);
+}
 /* Noten, die beim Abspielen aus den F-Löchern aufsteigen */
 const NOTE_SVGS = [
   '<svg viewBox="0 0 26 34"><ellipse cx="9" cy="27" rx="7.5" ry="5.6" transform="rotate(-22 9 27)" fill="currentColor"/><rect x="14.6" y="3" width="2.6" height="24" rx="1.2" fill="currentColor"/><path d="M16 3 C20 6 25 8 23 16 C22 11 19 10 16 10 Z" fill="currentColor"/></svg>',
@@ -2287,11 +2632,11 @@ let noteTimer = null, noteSide = 0;
 let noteIdx = 0;
 function emitNote() {
   const st = $('cello-stage'); if (!st || st.offsetParent === null) return;
-  if (st.querySelectorAll('.note-fly').length > 18) return;
-  const srcs = st.querySelectorAll('.n-src'); if (!srcs.length) return;
-  const order = [0, 2, 4, 1, 3, 5];
-  const src = srcs[order[noteIdx++ % order.length] % srcs.length];
-  const r = src.getBoundingClientRect(), b = st.getBoundingClientRect(), dir = +src.dataset.dir || 1;
+  if (st.querySelectorAll('.note-fly').length > 24) return;
+  const srcs = st.querySelectorAll('.cs-scene.on:not(.pop-out) .n-src'); if (!srcs.length) return;
+  const src = srcs.length > 6 ? srcs[(Math.random() * srcs.length) | 0] : srcs[[0, 2, 4, 1, 3, 5][noteIdx++ % 6] % srcs.length];
+  const r = src.getBoundingClientRect(), b = st.getBoundingClientRect();
+  const dir = src.dataset.dir === 'auto' ? (r.left + r.width / 2 < b.left + b.width / 2 ? -1 : 1) : (+src.dataset.dir || 1);
   const n = document.createElement('span'); n.className = 'note-fly';
   n.style.cssText = `left:${(r.left + r.width / 2 - b.left).toFixed(1)}px;top:${(r.top + r.height / 2 - b.top).toFixed(1)}px;color:${NOTE_COLORS[(Math.random() * 4) | 0]};` +
     `--dx:${dir * (25 + Math.random() * 55)}px;--dy:${-(110 + Math.random() * 110)}px;--rot:${dir * (10 + Math.random() * 30)}deg;--sc:${.8 + Math.random() * .45};--dur:${2.3 + Math.random() * 1.2}s`;
@@ -2304,11 +2649,12 @@ function setCelloPlaying(on) {
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   on = on && currentTheme() === 'classic';
   st.classList.toggle('playing', on);
-  if (on && !noteTimer && !reduce) { emitNote(); noteTimer = setInterval(emitNote, 300); }
+  if (on && !noteTimer && !reduce) { emitNote(); noteTimer = setInterval(emitNote, 240); }
   if (!on && noteTimer) { clearInterval(noteTimer); noteTimer = null; }
 }
 function initTheme() {
-  $('cello-stage').insertAdjacentHTML('beforeend', classicSceneSVG('cs'));
+  $('cello-stage').insertAdjacentHTML('beforeend', `<div class="cs-scene" data-scene="organ">${organSVG('co')}</div><div class="cs-scene" data-scene="trio">${classicSceneSVG('cs')}</div>`);
+  renderClassicScene();
   $('hero-cello').innerHTML = celloSVG('hc');
   $('sp-cello').innerHTML = celloSVG('sc');
   $('turntable').innerHTML = turntableSVG('tt');
