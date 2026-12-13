@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#120d1f">
+<meta name="theme-color" content="#131419">
 <title>Schmollster</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<script>try{var e=JSON.parse(localStorage.getItem('hs_edition'));if(/[#&?]t=/.test(location.hash)&&e==='klassik'){document.documentElement.dataset.theme='classic';document.querySelector('meta[name=theme-color]').content='#262b30'}}catch(x){}</script>
 <style>
   :root{
     --bg:#120d1f; --bg2:#1b1430; --card:#221a3b; --line:#35295a;
@@ -105,6 +106,175 @@
   #toast.on{transform:translateX(-50%) translateY(0)}
   .err{color:var(--bad)}
   details summary{cursor:pointer;color:var(--cyan)}
+  /* =========================================================
+     Design-Umschalter + Classic-Design (Schiefer, Holz, Weinrot)
+     ========================================================= */
+  .theme-opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .theme-opt{display:flex;align-items:center;gap:10px;min-width:140px;padding:10px 16px 10px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 15px Inter,sans-serif;cursor:pointer}
+  .theme-opt .sw{width:34px;height:34px;border-radius:10px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+  .theme-opt .sw.std{background:conic-gradient(from 200deg,#ff3d8b,#ffd23f,#2ee6d6,#8b2bff,#ff3d8b)}
+  .theme-opt .sw.cls{background:linear-gradient(135deg,#c98a45 0 45%,#6f1d29 45% 62%,#3a4047 62%)}
+  .theme-opt[aria-checked="true"]{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink) inset}
+
+
+  /* ===== Standard-Design: gedämpft & edel (Graphit, Altrosa, Messing, Salbei) ===== */
+  html:not([data-theme="classic"]){
+    --bg:#131419; --bg2:#1b1d24; --card:#20232b; --line:#30343e;
+    --text:#f1ede7; --muted:#a6a199; --pink:#b5506a; --cyan:#86b8ae; --yellow:#d2ae6a;
+  }
+  html:not([data-theme="classic"]) body{background:
+      radial-gradient(1000px 560px at 90% -12%,rgba(181,80,106,.16),transparent 60%),
+      radial-gradient(900px 520px at -12% 112%,rgba(134,184,174,.10),transparent 58%),
+      var(--bg);background-attachment:fixed}
+  html:not([data-theme="classic"]) .top{background:linear-gradient(var(--bg),rgba(19,20,25,.88))}
+  html:not([data-theme="classic"]) .brand span{background:linear-gradient(90deg,#c9677e,#d2ae6a);-webkit-background-clip:text;background-clip:text}
+  html:not([data-theme="classic"]) .btn{background:linear-gradient(180deg,#95c4ba,#79aa9f);color:#12161a}
+  html:not([data-theme="classic"]) .btn.pink{background:linear-gradient(180deg,#c25c75,#9d4157);color:#fff6f2;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.28)}
+  html:not([data-theme="classic"]) .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+  html:not([data-theme="classic"]) .tile.play{background:radial-gradient(120% 90% at 18% 12%,rgba(255,220,225,.16),transparent 60%),linear-gradient(135deg,#a6475f 0,#6e2a3e 60%,#4a1b2b 100%)}
+  html:not([data-theme="classic"]) .tile.make{background:radial-gradient(120% 90% at 18% 12%,rgba(220,255,245,.12),transparent 60%),linear-gradient(135deg,#3b7a74 0,#26515a 60%,#1a3540 100%)}
+  html:not([data-theme="classic"]) .tile{border:1px solid rgba(255,255,255,.07)}
+  html:not([data-theme="classic"]) .tile .glyph{opacity:.13}
+  html:not([data-theme="classic"]) .eq i{background:linear-gradient(#d2ae6a,#a6475f)}
+  html:not([data-theme="classic"]) .eq i:nth-child(2n){background:linear-gradient(#a7d0c7,#3b7a74)}
+  html:not([data-theme="classic"]) .last-set .ls-icon{--icon-bg:#2a2a33;background:#2a2a33;color:#d2ae6a}
+  html:not([data-theme="classic"]) .icon-opt.sel{--icon-bg:#2c1f27;background:#2c1f27}
+  html:not([data-theme="classic"]) #splash{background:radial-gradient(800px 500px at 50% 40%,rgba(181,80,106,.20),transparent 70%),var(--bg)}
+  html:not([data-theme="classic"]) .sp-glow{background:radial-gradient(circle,rgba(210,174,106,.20),transparent 65%)}
+  html:not([data-theme="classic"]) #wgsplash stop:first-child{stop-color:#c9677e}
+  html:not([data-theme="classic"]) #wgsplash stop:last-child{stop-color:#d2ae6a}
+  html:not([data-theme="classic"]) .theme-opt .sw.std{background:linear-gradient(135deg,#6e4529 0 40%,#a6475f 40% 62%,#20232b 62%)}
+
+  /* Plattenspieler */
+  .turntable{display:none}
+  .turntable svg{width:100%;height:100%;display:block;overflow:visible}
+  html:not([data-theme="classic"]) #disc,html:not([data-theme="classic"]) .hero-mark,html:not([data-theme="classic"]) .sp-mark{display:none}
+  html:not([data-theme="classic"]) .turntable{display:block}
+  #turntable{width:min(92vw,400px);aspect-ratio:340/260;filter:drop-shadow(0 22px 40px rgba(0,0,0,.45))}
+  .hero-tt{width:min(70vw,250px);aspect-ratio:340/260;filter:drop-shadow(0 16px 30px rgba(0,0,0,.45));animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
+  .sp-tt{width:min(80vw,330px);aspect-ratio:340/260;animation:celloin 1s cubic-bezier(.2,.8,.2,1) both}
+  .turntable .tt-rec{animation:spin 1.8s linear infinite;animation-play-state:paused}
+  .turntable .tt-arm{transition:transform 1.3s cubic-bezier(.45,0,.2,1)}
+  #turntable.playing .tt-rec{animation-play-state:running}
+  #turntable.playing .tt-arm{transform:rotate(33deg)}
+  #turntable.playing .tt-led{fill:#e2716a}
+  .sp-tt .tt-rec{animation-play-state:running;animation-delay:.9s}
+  .sp-tt .tt-arm{animation:armin 1s cubic-bezier(.45,0,.2,1) .5s both}
+  @keyframes armin{from{transform:rotate(0)}to{transform:rotate(33deg)}}
+  .hero-tt .tt-rec{animation-duration:6s;animation-play-state:running}
+
+  /* Design-Auswahl in den Einstellungen */
+  .theme-opts{justify-content:flex-start;margin-top:12px}
+  .theme-opt{text-align:left;min-width:0;flex:1 1 200px}
+  .theme-opt b{display:block}
+  .theme-opt small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+
+
+  /* ===== Editions-Auswahl ===== */
+  .ed-sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
+  .ed-sheet[hidden]{display:none}
+  .ed-backdrop{position:absolute;inset:0;background:rgba(8,8,12,.6);backdrop-filter:blur(3px);animation:fadein .2s ease both}
+  .ed-panel{position:relative;width:100%;max-width:520px;background:var(--bg2);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));animation:sheetup .3s cubic-bezier(.2,.8,.2,1) both}
+  @media (min-width:600px){.ed-sheet{align-items:center}.ed-panel{border-radius:22px;border-bottom:1px solid var(--line)}}
+  @keyframes sheetup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  .ed-grip{width:42px;height:4px;border-radius:2px;background:var(--line);margin:4px auto 10px}
+  .ed-panel h2{margin:4px 0 2px}
+  .ed-opts{display:grid;gap:10px;margin-top:12px}
+  .ed-opt{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:transform .12s ease,border-color .12s ease}
+  .ed-opt:active{transform:scale(.985)}
+  .ed-opt .ed-ic{--icon-bg:var(--ed-bg);width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--ed-bg);color:var(--ed-fg)}
+  .ed-opt .ed-ic svg{width:28px;height:34px}
+  .ed-opt b{display:block;font-size:17px}
+  .ed-opt small{display:block;color:var(--muted)}
+  .ed-opt .ed-go{margin-left:auto;color:var(--muted);font-size:20px}
+  .ed-opt.cur{border-color:var(--yellow)}
+  .ed-opt[data-edition="standard"]{--ed-bg:#2a2330;--ed-fg:#d2ae6a}
+  .ed-opt[data-edition="weihnachten"]{--ed-bg:#1f3a30;--ed-fg:#e9d9b0}
+  .ed-opt[data-edition="klassik"]{--ed-bg:#4a2416;--ed-fg:#e7c27e}
+  .ed-chip{display:inline-flex;align-items:center;gap:8px;margin:-2px auto 2px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--text);font:500 13px Inter,sans-serif;cursor:pointer}
+  .ed-chip svg{width:14px;height:17px;color:var(--yellow)}
+  .ed-chip .sw{color:var(--muted)}
+  html[data-theme="classic"] .ed-chip{border-color:rgba(201,154,91,.45);background:#30363c;font-family:"Playfair Display",Georgia,serif;font-size:14px}
+
+  /* Cello (nur im Classic-Design sichtbar) */
+  .cello-stage,.hero-cello,.sp-cello,.sp-word-classic{display:none}
+  .cello-stage{position:relative;height:min(50vh,390px);aspect-ratio:220/600}
+  .cello-stage svg,.hero-cello svg,.sp-cello svg{width:100%;height:100%;display:block;overflow:visible}
+  .cello-stage .cello-shadow{position:absolute;left:50%;bottom:-6px;width:70%;height:16px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent)}
+  .cello-stage.playing .c-body{filter:drop-shadow(0 0 18px rgba(216,168,90,.35))}
+  .cello-stage .c-string{transform-box:fill-box;transform-origin:center}
+  .cello-stage.playing .c-string{animation:vib .07s linear infinite alternate}
+  .cello-stage.playing .c-string:nth-of-type(2n){animation-duration:.09s}
+  @keyframes vib{from{transform:translateX(-.45px)}to{transform:translateX(.45px)}}
+  .note-fly{position:absolute;width:26px;height:34px;margin:-17px 0 0 -13px;pointer-events:none;color:#f2d79b;filter:drop-shadow(0 0 6px rgba(242,215,155,.55));animation:notefly var(--dur,2.8s) cubic-bezier(.25,.6,.35,1) forwards}
+  .note-fly svg{width:100%;height:100%}
+  @keyframes notefly{0%{transform:translate(0,0) scale(.35) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(var(--sc,1.1)) rotate(var(--rot));opacity:0}}
+
+  html[data-theme="classic"]{
+    --bg:#262b30; --bg2:#30363c; --card:#343b42; --line:#4a535b;
+    --text:#f2ebe0; --muted:#b8afa2; --pink:#7a1f2b; --cyan:#c99a5b; --yellow:#d8a85a;
+    --wood1:#cf9252; --wood2:#8e4a1e; --wood3:#5a2810; --wine:#6f1d29; --wine2:#8a2735; --ivory:#f4e9dc;
+  }
+  html[data-theme="classic"] body{background:
+      radial-gradient(900px 520px at 88% -12%,rgba(201,154,91,.13),transparent 60%),
+      radial-gradient(800px 520px at -12% 112%,rgba(122,31,43,.22),transparent 60%),
+      repeating-linear-gradient(115deg,rgba(255,255,255,.014) 0 2px,transparent 2px 7px),
+      var(--bg);background-attachment:fixed}
+  html[data-theme="classic"] h1,html[data-theme="classic"] h2,html[data-theme="classic"] h3,
+  html[data-theme="classic"] .brand,html[data-theme="classic"] .year-big{font-family:"Playfair Display",Georgia,"Times New Roman",serif;letter-spacing:.01em}
+  html[data-theme="classic"] .top{background:linear-gradient(var(--bg),rgba(38,43,48,.9))}
+  html[data-theme="classic"] .brand{font-weight:700;letter-spacing:.14em;font-size:21px}
+  html[data-theme="classic"] .brand span{background:linear-gradient(90deg,#e7c27e,var(--wood1));-webkit-background-clip:text;background-clip:text}
+  html[data-theme="classic"] a{color:#e2bd7c}
+  /* Knöpfe in dunklem Weinrot */
+  html[data-theme="classic"] .btn,html[data-theme="classic"] .btn.pink{background:linear-gradient(180deg,var(--wine2),var(--wine));color:var(--ivory);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.25)}
+  html[data-theme="classic"] .btn.ghost{background:transparent;color:var(--text);border:1px solid rgba(201,154,91,.45);box-shadow:none}
+  html[data-theme="classic"] .icon{border-color:rgba(201,154,91,.4)}
+  html[data-theme="classic"] .panel{background:linear-gradient(180deg,#363d44,#30363c);border-color:#4a535b}
+  html[data-theme="classic"] input[type=text],html[data-theme="classic"] input[type=url],html[data-theme="classic"] select{background:#2b3136;border-color:#4a535b}
+  html[data-theme="classic"] ol.steps>li::before{background:var(--wine);color:var(--ivory);font-family:"Playfair Display",serif}
+  html[data-theme="classic"] code.copy{border-color:var(--cyan)}
+  html[data-theme="classic"] .progress>div{background:linear-gradient(90deg,var(--wood1),var(--wine2))}
+  html[data-theme="classic"] .reveal .year-big{color:#e7c27e}
+  html[data-theme="classic"] .scanner .frame{border-color:#e7c27e}
+  html[data-theme="classic"] .eq i{background:linear-gradient(#e7c27e,var(--wood2))}
+  html[data-theme="classic"] .eq i:nth-child(2n){background:linear-gradient(var(--wine2),#4a111b)}
+  /* Kacheln: Holz (Spielen) und Weinrot (Karten erstellen) */
+  html[data-theme="classic"] .tile{border:1px solid rgba(255,235,200,.12)}
+  html[data-theme="classic"] .tile.play{background:
+      repeating-linear-gradient(94deg,rgba(70,30,8,.13) 0 1px,transparent 1px 6px,rgba(70,30,8,.07) 6px 8px,transparent 8px 13px),
+      radial-gradient(120% 90% at 20% 15%,rgba(255,226,170,.28),transparent 60%),
+      linear-gradient(135deg,var(--wood1) 0,var(--wood2) 58%,var(--wood3) 100%);color:var(--ivory)}
+  html[data-theme="classic"] .tile.make{background:radial-gradient(120% 90% at 15% 10%,rgba(255,200,200,.12),transparent 60%),linear-gradient(135deg,#8a2735,#4a111b);color:var(--ivory)}
+  html[data-theme="classic"] .tile h2{font-size:30px}
+  html[data-theme="classic"] .tile .glyph{opacity:.16}
+  html[data-theme="classic"] .last-set .ls-icon{--icon-bg:#4a2a1a;background:#4a2a1a;color:#e7c27e}
+  html[data-theme="classic"] .last-set .ls-go{color:#e7c27e}
+  html[data-theme="classic"] .icon-opt.sel{--icon-bg:#4a1a22;background:#4a1a22;border-color:var(--wine2);box-shadow:0 0 0 1px var(--wine2) inset}
+  html[data-theme="classic"] .song.changed .y{border-color:#d8a85a;color:#e7c27e}
+  html[data-theme="classic"] label.chk input,html[data-theme="classic"] .song input[type=checkbox]{accent-color:var(--wine2)!important}
+  html[data-theme="classic"] details summary{color:#e2bd7c}
+  html[data-theme="classic"] .theme-opt[aria-checked="true"]{border-color:#e7c27e;box-shadow:0 0 0 1px #e7c27e inset}
+  html[data-theme="classic"] #toast{background:var(--ivory);color:#2a1a10}
+  /* Startbildschirm */
+  html[data-theme="classic"] .hero-mark{display:none}
+  html[data-theme="classic"] .hero-cello{display:block;height:min(30vh,220px);aspect-ratio:220/600;filter:drop-shadow(0 16px 30px rgba(0,0,0,.45));animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
+  html[data-theme="classic"] .hero h1{font-weight:600}
+  html[data-theme="classic"] .tagline{font-style:italic;font-family:"Playfair Display",Georgia,serif;font-size:17px}
+  /* Spielbildschirm: Cello statt Schallplatte */
+  html[data-theme="classic"] #disc{display:none}
+  html[data-theme="classic"] .cello-stage{display:block}
+  /* Intro */
+  html[data-theme="classic"] #splash{background:radial-gradient(700px 480px at 50% 40%,rgba(201,154,91,.22),transparent 70%),var(--bg)}
+  html[data-theme="classic"] .sp-glow{background:radial-gradient(circle,rgba(216,168,90,.28),transparent 65%)}
+  html[data-theme="classic"] .sp-mark,html[data-theme="classic"] .sp-word{display:none}
+  html[data-theme="classic"] .sp-cello{display:block;position:relative;height:min(46vh,340px);aspect-ratio:220/600;animation:celloin 1s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes celloin{from{transform:translateY(40px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+  html[data-theme="classic"] .sp-word-classic{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(34px,10vw,56px);letter-spacing:.14em;color:var(--ivory);animation:wipe .8s cubic-bezier(.6,0,.2,1) .9s both}
+  html[data-theme="classic"] .sp-word-classic span{background:linear-gradient(90deg,#e7c27e,var(--wood1));-webkit-background-clip:text;background-clip:text;color:transparent}
+  html[data-theme="classic"] .sp-sub{display:block}
+  .sp-sub{display:none;margin-top:-6px;color:var(--muted);font-style:italic;font-family:"Playfair Display",Georgia,serif;animation:fadein .5s ease 1.4s both}
+
   .fs-btn{min-height:40px;padding:8px 16px;font-size:14px}
   .fs-btn[hidden]{display:none}
   :fullscreen body,:fullscreen{background-color:var(--bg)}
@@ -193,6 +363,10 @@
 <div id="splash" aria-hidden="true">
   <div class="sp-glow"></div>
   <div class="sp-stage">
+    <div class="sp-cello" id="sp-cello"></div>
+    <div class="sp-tt turntable" id="sp-tt"></div>
+    <div class="sp-word-classic">SCHMOLL<span>STER</span></div>
+    <div class="sp-sub">Ode an die Freude</div>
     <svg class="sp-mark" viewBox="0 0 512 512" aria-hidden="true"><defs>
 <linearGradient id="spmbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#241a40"/><stop offset="1" stop-color="#120d1f"/></linearGradient>
 <radialGradient id="spmglow" cx="0.38" cy="0.36" r="0.6"><stop offset="0" stop-color="#ff3d8b" stop-opacity="0.35"/><stop offset="1" stop-color="#ff3d8b" stop-opacity="0"/></radialGradient>
@@ -211,6 +385,16 @@
   <div class="sp-skip">Tippen zum Überspringen</div>
 </div>
 <div class="floaters" id="floaters" aria-hidden="true"></div>
+<div class="ed-sheet" id="ed-sheet" role="dialog" aria-modal="true" aria-labelledby="ed-title" hidden>
+  <div class="ed-backdrop" data-ed-close></div>
+  <div class="ed-panel">
+    <div class="ed-grip"></div>
+    <h2 id="ed-title">Welche Edition spielt ihr?</h2>
+    <p class="small muted">Das Design passt sich der Edition an. Wechseln geht jederzeit oben im Spielbildschirm.</p>
+    <div class="ed-opts" id="ed-opts"></div>
+    <button class="btn ghost" data-ed-close style="width:100%;margin-top:10px">Abbrechen</button>
+  </div>
+</div>
 <header class="top">
   <button class="icon" id="btn-back" aria-label="Zurück" hidden>←</button>
   <div class="brand" id="brand">SCHMOLL<span>STER</span></div>
@@ -256,8 +440,10 @@
 <circle r="74" fill="url(#hmlab)"/><circle cx="0" cy="-48" r="7" fill="#fff" opacity=".35"/><circle r="11" fill="#0c0a10"/></g>
 <path d="M -150 -40 A 156 156 0 0 1 -40 -150" fill="none" stroke="url(#hmshine)" stroke-width="14" stroke-linecap="round"/></g></g>
 <g transform="translate(372 368) rotate(12)"><g class="hm-card"><rect x="-78" y="-98" width="156" height="196" rx="22" fill="#120d1f" opacity="0.55" transform="translate(6 8)"/><rect x="-78" y="-98" width="156" height="196" rx="22" fill="#2ee6d6"/><rect x="-50" y="-70" width="38" height="38" rx="6.8" fill="#120d1f"/><rect x="-39.4" y="-59.4" width="16.7" height="16.7" rx="3.0" fill="#2ee6d6"/><rect x="8.899999999999999" y="-70" width="38" height="38" rx="6.8" fill="#120d1f"/><rect x="19.5" y="-59.4" width="16.7" height="16.7" rx="3.0" fill="#2ee6d6"/><rect x="-50" y="-11.100000000000001" width="38" height="38" rx="6.8" fill="#120d1f"/><rect x="-39.4" y="-0.5" width="16.7" height="16.7" rx="3.0" fill="#2ee6d6"/><rect x="14.6" y="-5.4" width="26.6" height="26.6" rx="4.6" fill="#120d1f"/></g></g></svg>
+      <div class="hero-cello" id="hero-cello" aria-hidden="true"></div>
+      <div class="hero-tt turntable" id="hero-tt" aria-hidden="true"></div>
       <h1 id="hello">Bereit für eine Runde?</h1>
-      <p class="tagline">Hör rein. Rate das Jahr. Bau deine Zeitleiste.</p>
+      <p class="tagline" id="tagline">Hör rein. Rate das Jahr. Bau deine Zeitleiste.</p>
       <div class="eq hero-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <p class="muted" id="login-state"></p>
     </div>
@@ -342,7 +528,10 @@
   <!-- ============ SPIELEN ============ -->
   <section class="view" id="v-play">
     <div class="stage">
+      <button type="button" class="ed-chip" id="ed-chip"></button>
       <div class="disc" id="disc"></div>
+      <div class="turntable" id="turntable" aria-hidden="true"></div>
+      <div class="cello-stage" id="cello-stage" aria-hidden="true"><div class="cello-shadow"></div></div>
       <div class="status" id="play-status">Scanne die Rückseite einer Karte.</div>
       <div class="controls" id="controls">
         <button class="btn pink big wide" id="btn-scan">Karte scannen</button>
@@ -388,6 +577,7 @@
     <div class="panel">
       <p class="small">Angemeldet als: <b id="set-user">–</b></p>
       <p class="small muted">Client ID: <span id="set-cid"></span></p>
+      <p class="small muted">App-Version: <span id="set-ver"></span></p>
       <div class="row">
         <button class="btn ghost" id="btn-logout">Bei Spotify abmelden</button>
         <button class="btn ghost" id="btn-reset">Client ID ändern</button>
@@ -395,6 +585,7 @@
     </div>
   </section>
 </main>
+
 
 <div class="scanner" id="scanner">
   <video id="video" playsinline muted></video>
@@ -456,6 +647,8 @@ function show(view) {
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + view));
   currentView = view;
   document.body.classList.toggle('on-home', view === 'home');
+  if (typeof applyTheme === 'function') applyTheme(view === 'play' ? EDITIONS[currentEdition()].theme : 'standard');
+  if (view === 'play' && typeof renderEdChip === 'function') renderEdChip();
   $('btn-back').hidden = !backTarget[view];
   $('btn-settings').hidden = view === 'setup' || view === 'settings';
   window.scrollTo(0, 0);
@@ -574,7 +767,9 @@ function renderLastSet() {
 }
 function startFloaters() {
   const box = $('floaters'); if (box.childElementCount) return;
-  const keys = Object.keys(ICONS), cols = ['#ff3d8b', '#2ee6d6', '#ffd23f', '#b98cff'];
+  const classic = currentTheme() === 'classic';
+  const keys = classic ? ['note', 'cello', 'note', 'krone'] : Object.keys(ICONS);
+  const cols = classic ? ['#e7c27e', '#f4e9dc', '#cf9252', '#b8afa2'] : ['#c9677e', '#86b8ae', '#d2ae6a', '#9d97b3'];
   let html = '';
   for (let i = 0; i < 14; i++) {
     const k = keys[i % keys.length], dur = 22 + Math.random() * 18, size = 26 + Math.random() * 26;
@@ -1259,6 +1454,8 @@ function renderPlayButtons() {
   $('btn-toggle').disabled = !player.track || !player.started; $('btn-restart').disabled = !player.track;
   $('btn-toggle').textContent = player.playing ? 'Pause' : 'Weiter';
   $('disc').classList.toggle('spin', player.playing);
+  if (typeof setCelloPlaying === 'function') setCelloPlaying(player.playing);
+  const tt = $('turntable'); if (tt) tt.classList.toggle('playing', player.playing);
   $('btn-scan').textContent = player.track ? 'Nächste Karte scannen' : 'Karte scannen';
   $('reveal-wrap').style.display = player.track ? 'block' : 'none';
 }
@@ -1472,7 +1669,11 @@ function wire() {
     store.set('hs_cid', v); login('home');
   };
   $('btn-login').onclick = () => login('home');
-  $('go-play').onclick = () => { if (autoFs()) enterFs(); show('play'); renderPlayButtons(); renderFsBtn(); };
+  $('go-play').onclick = () => openEditionSheet(() => { if (autoFs() && !fsOptOut) enterFs(); show('play'); renderPlayButtons(); renderFsBtn(); });
+  $('ed-chip').onclick = e => { e.stopPropagation(); openEditionSheet(); };
+  $('ed-opts').addEventListener('click', e => { const b = e.target.closest('.ed-opt'); if (b) chooseEdition(b.dataset.edition); });
+  document.querySelectorAll('[data-ed-close]').forEach(b => b.addEventListener('click', closeEditionSheet));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ed-sheet').hidden) closeEditionSheet(); });
   $('btn-fs').onclick = e => { e.stopPropagation(); if (isFs()) { exitFs(); fsOptOut = true; } else { fsOptOut = false; enterFs(); } };
   // Seite per Kamera-Scan geöffnet: beim ersten Antippen im Spielbildschirm ins Vollbild
   $('v-play').addEventListener('click', () => { if (autoFs() && !isFs() && !fsOptOut) enterFs(); });
@@ -1525,17 +1726,275 @@ function openCreate() {
 }
 
 /* ---------- Intro-Animation ---------- */
+
+/* =========================================================
+   Design-Umschalter (rein kosmetisch – Karten & Spielfunktion unverändert)
+   ========================================================= */
+const APP_VERSION = '2.1';
+const TAGLINES = { standard: 'Hör rein. Rate das Jahr. Bau deine Zeitleiste.', classic: 'Hör hin. Erkenne das Werk. Ordne die Epoche.' };
+function currentTheme() { return document.documentElement.dataset.theme === 'classic' ? 'classic' : 'standard'; }
+function setTheme(t) {
+  if (t === 'classic') document.documentElement.dataset.theme = 'classic'; else delete document.documentElement.dataset.theme;
+  store.set('hs_theme', t);
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'classic' ? '#262b30' : '#131419';
+  renderThemeOpts();
+  const f = $('floaters'); if (f) { f.innerHTML = ''; if (currentView === 'home') startFloaters(); }
+  $('tagline').textContent = TAGLINES[t] || TAGLINES.standard;
+  renderPlayButtons();
+}
+function renderThemeOpts() {
+  const t = currentTheme();
+  document.querySelectorAll('[data-theme-opt]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.themeOpt === t)));
+}
+
+/* Cello als SVG nach Vorlage (Foto vom 13.12.2026) – idp sorgt für eindeutige Verlaufs-IDs je Einsatzort */
+function celloSVG(idp) {
+  const CX = 110;
+  // rechte Hälfte des Korpus von oben-mitte nach unten-mitte (Kubische Bézier-Abschnitte), links wird gespiegelt
+  const R = [
+    [[150, 233], [193, 248], [193, 297]],          // Oberbügel
+    [[193, 327], [178, 342], [179, 356]],          // zur oberen Ecke
+    [[180, 362], [185, 365], [189, 367]],          // obere Ecke (Spitze)
+    [[168, 367], [161, 384], [164, 401]],          // C-Bügel oben
+    [[167, 419], [164, 433], [191, 438]],          // C-Bügel unten → untere Ecke
+    [[186, 447], [209, 468], [209, 500]],          // Unterbügel
+    [[209, 541], [166, 563], [110, 563]]           // zum Boden
+  ];
+  const mx = x => +(2 * CX - x).toFixed(1);
+  let d = `M${CX} 233`;
+  for (const seg of R) d += ` C${seg.map(p => p.join(' ')).join(' ')}`;
+  // linke Hälfte: dieselben Kurven rückwärts und gespiegelt
+  const pts = [[CX, 233]]; R.forEach(seg => pts.push(...seg));
+  for (let i = pts.length - 1; i >= 3; i -= 3) {
+    const c2 = pts[i - 1], c1 = pts[i - 2], to = pts[i - 3];
+    d += ` C${mx(c2[0])} ${c2[1]} ${mx(c1[0])} ${c1[1]} ${mx(to[0])} ${to[1]}`;
+  }
+  d += ' Z';
+  const body = d;
+  const fhole = dir => {          // dir -1 = links, 1 = rechts
+    const X = x => +(CX + dir * (CX - x)).toFixed(1);   // linkes F definiert, rechts gespiegelt
+    const path = `M${X(70)} 392 C${X(58)} 396 ${X(60)} 416 ${X(62)} 423 C${X(64)} 431 ${X(67)} 446 ${X(55)} 452`;
+    return `<path d="${path}" fill="none" stroke="#1c0a04" stroke-width="5.2" stroke-linecap="round"/>
+      <path d="${path}" fill="none" stroke="#d8bf96" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="${X(70.5)}" cy="391" r="4.4" fill="#1c0a04"/><circle cx="${X(70.5)}" cy="391" r="2.5" fill="#d8bf96"/>
+      <circle cx="${X(54.5)}" cy="452.5" r="4.4" fill="#1c0a04"/><circle cx="${X(54.5)}" cy="452.5" r="2.5" fill="#d8bf96"/>
+      <line x1="${X(57)}" y1="420.5" x2="${X(52)}" y2="419.5" stroke="#1c0a04" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="${X(66.5)}" y1="424.5" x2="${X(71.5)}" y2="423.5" stroke="#1c0a04" stroke-width="1.6" stroke-linecap="round"/>`;
+  };
+  const grain = Array.from({ length: 36 }, (_, i) => { const x = 12 + i * 5.6 + (i % 3) * .7;
+    return `<path d="M${x} 225 C${x + 1.5} 330 ${x - 1.5} 460 ${x + .8} 570" stroke="rgba(40,12,3,${i % 4 ? .1 : .18})" stroke-width="${i % 5 ? .7 : 1.3}" fill="none"/>`; }).join('');
+  // Saiten: Sattel → Steg → Saitenhalter
+  const nut = [106, 108.7, 111.3, 114], bridge = [100.5, 107, 113, 119.5], tail = [103, 108, 112, 117];
+  const strings = nut.map((x, i) => `<polyline class="c-string" points="${x},84 ${bridge[i]},420 ${tail[i]},476" fill="none" stroke="#ece2cc" stroke-width="${[1.1, .95, .8, .7][i]}" stroke-linecap="round"/>`).join('');
+  const peg = (x, y, dir) => `<line x1="${CX + dir * 6}" y1="${y}" x2="${x - dir * 7}" y2="${y}" stroke="#3b2114" stroke-width="3" stroke-linecap="round"/>
+      <path d="M${x - dir * 7} ${y} C${x - dir * 4} ${y - 8} ${x + dir * 8} ${y - 9} ${x + dir * 8} ${y} C${x + dir * 8} ${y + 9} ${x - dir * 4} ${y + 8} ${x - dir * 7} ${y} Z" fill="url(#${idp}p)" stroke="#2a160b" stroke-width=".8"/>`;
+  return `<svg viewBox="0 0 220 600" aria-hidden="true">
+  <defs>
+    <radialGradient id="${idp}v" cx="0.42" cy="0.32" r="0.8"><stop offset="0" stop-color="#a0502f"/><stop offset=".35" stop-color="#7c3420"/><stop offset=".75" stop-color="#5c2314"/><stop offset="1" stop-color="#36130a"/></radialGradient>
+    <linearGradient id="${idp}n" x1="0" x2="1"><stop offset="0" stop-color="#4a1e0c"/><stop offset=".5" stop-color="#7d3a1d"/><stop offset="1" stop-color="#43190a"/></linearGradient>
+    <linearGradient id="${idp}e" x1="0" x2="1"><stop offset="0" stop-color="#0b0908"/><stop offset=".5" stop-color="#2b2623"/><stop offset="1" stop-color="#0b0908"/></linearGradient>
+    <linearGradient id="${idp}p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a3c"/><stop offset="1" stop-color="#4a2a18"/></linearGradient>
+    <radialGradient id="${idp}h" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff4e2" stop-opacity=".55"/><stop offset="1" stop-color="#fff4e2" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${idp}m" x1="0" x2="1"><stop offset="0" stop-color="#8f8b85"/><stop offset=".5" stop-color="#e4e1db"/><stop offset="1" stop-color="#7c7872"/></linearGradient>
+    <clipPath id="${idp}c"><path d="${body}"/></clipPath>
+  </defs>
+  <!-- Stachel mit Gummifuß -->
+  <line x1="${CX}" y1="560" x2="${CX}" y2="592" stroke="#c4bfb7" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="${CX}" cy="594" rx="9" ry="3.5" fill="#151314"/>
+  <!-- Schnecke, Wirbelkasten, Wirbel -->
+  <rect x="101" y="30" width="18" height="70" rx="5" fill="url(#${idp}n)"/>
+  <rect x="105" y="40" width="10" height="52" rx="3" fill="#1e0b04" opacity=".7"/>
+  <ellipse cx="${CX}" cy="22" rx="14" ry="14" fill="url(#${idp}n)"/>
+  <path d="M${CX} 22 m-8 0 a8 8 0 1 1 8 8 a5 5 0 1 1 -4 -6 a2.5 2.5 0 1 1 3 3" fill="none" stroke="#2a0f05" stroke-width="1.6"/>
+  ${peg(78, 64, -1)}${peg(78, 81, -1)}${peg(142, 56, 1)}${peg(142, 73, 1)}
+  <!-- Hals -->
+  <path d="M101 96 L119 96 L121 236 L99 236 Z" fill="url(#${idp}n)"/>
+  <!-- Korpus -->
+  <g class="c-body">
+    <path d="${body}" fill="url(#${idp}v)" stroke="#2a0e04" stroke-width="2.6"/>
+    <g clip-path="url(#${idp}c)">${grain}
+      <ellipse cx="122" cy="318" rx="20" ry="30" fill="url(#${idp}h)"/>
+      <ellipse cx="88" cy="505" rx="30" ry="34" fill="url(#${idp}h)" opacity=".35"/>
+    </g>
+    <path d="${body}" fill="none" stroke="rgba(255,215,170,.22)" stroke-width="1" transform="translate(110 398) scale(.963) translate(-110 -398)"/>
+    <path d="${body}" fill="none" stroke="#2a0e04" stroke-width="1.1" transform="translate(110 398) scale(.948) translate(-110 -398)"/>
+    ${fhole(-1)}${fhole(1)}
+  </g>
+  <!-- Griffbrett -->
+  <path d="M103 84 L117 84 L125 388 Q110 393 95 388 Z" fill="url(#${idp}e)"/>
+  <rect x="102.5" y="82" width="15" height="3.2" rx="1" fill="#efe3cb"/>
+  <!-- Steg (Ahorn, mit Aussparungen) -->
+  <path d="M83 424 L84 416 Q110 411 136 416 L137 424 L127 424 L126 420 L94 420 L93 424 Z" fill="#ead2a2" stroke="#9b7a46" stroke-width=".7"/>
+  <rect x="101" y="420" width="18" height="2.6" fill="#c9a86e"/>
+  <!-- Saitenhalter mit Feinstimmern -->
+  <path d="M98 474 L122 474 L117 548 Q110 556 103 548 Z" fill="url(#${idp}e)"/>
+  ${[102.5, 108, 112, 117.5].map(x => `<circle cx="${x}" cy="480" r="1.8" fill="url(#${idp}m)"/>`).join('')}
+  <line x1="${CX}" y1="552" x2="${CX}" y2="563" stroke="#111" stroke-width="2.4"/>
+  ${strings}
+</svg>`;
+}
+
+
+/* Vintage-Plattenspieler aus der Vogelperspektive – idp sorgt für eindeutige IDs */
+const TT_ARM_PLAY = 33;   // Winkel, um den der Tonarm beim Abspielen auf die Platte schwenkt
+function turntableSVG(idp) {
+  const grooves = Array.from({ length: 16 }, (_, i) => `<circle r="${42 + i * 3.6}" fill="none" stroke="${i % 4 ? '#1d1d20' : '#26262a'}" stroke-width="${i % 4 ? .7 : 1.1}"/>`).join('');
+  const strobe = Array.from({ length: 72 }, (_, i) => { const a = i * 5 * Math.PI / 180; return `<circle cx="${(111 * Math.cos(a)).toFixed(1)}" cy="${(111 * Math.sin(a)).toFixed(1)}" r="${i % 2 ? .9 : 1.3}" fill="#8d8a84"/>`; }).join('');
+  const grain = Array.from({ length: 26 }, (_, i) => { const y = 10 + i * 9.6 + (i % 3) * 1.3; return `<path d="M6 ${y} C90 ${y + 3} 200 ${y - 3} 334 ${y + 2}" stroke="rgba(30,12,4,${i % 4 ? .16 : .26})" stroke-width="${i % 5 ? .8 : 1.6}" fill="none"/>`; }).join('');
+  return `<svg viewBox="0 0 340 260" aria-hidden="true">
+  <defs>
+    <linearGradient id="${idp}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4a2a"/><stop offset=".5" stop-color="#5b3219"/><stop offset="1" stop-color="#3b1f0e"/></linearGradient>
+    <linearGradient id="${idp}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e6e0"/><stop offset=".45" stop-color="#a9a59e"/><stop offset=".55" stop-color="#d7d3cc"/><stop offset="1" stop-color="#7e7a73"/></linearGradient>
+    <radialGradient id="${idp}l" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#9c3a4b"/><stop offset="1" stop-color="#5e1f2c"/></radialGradient>
+    <linearGradient id="${idp}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="${idp}c"><rect x="4" y="4" width="332" height="252" rx="16"/></clipPath>
+  </defs>
+  <!-- Holzzarge -->
+  <rect x="4" y="6" width="332" height="252" rx="16" fill="rgba(0,0,0,.35)"/>
+  <rect x="4" y="4" width="332" height="252" rx="16" fill="url(#${idp}w)"/>
+  <g clip-path="url(#${idp}c)">${grain}<rect x="4" y="4" width="332" height="80" fill="url(#${idp}s)" opacity=".5"/></g>
+  <rect x="4.5" y="4.5" width="331" height="251" rx="15.5" fill="none" stroke="rgba(255,225,190,.18)"/>
+  <rect x="14" y="14" width="312" height="232" rx="9" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/>
+  <!-- Plattenteller -->
+  <circle cx="140" cy="130" r="117" fill="rgba(0,0,0,.35)"/>
+  <circle cx="140" cy="130" r="115" fill="url(#${idp}m)"/>
+  <g class="tt-rec" style="transform-box:view-box;transform-origin:140px 130px">
+    <g transform="translate(140 130)">
+      <g>${strobe}</g>
+      <circle r="106" fill="#17171a"/>
+      <circle r="100" fill="#0e0e10"/>
+      ${grooves}
+      <circle r="36" fill="url(#${idp}l)"/>
+      <circle r="36" fill="none" stroke="#d8b878" stroke-width=".8" opacity=".7"/>
+      <circle r="29" fill="none" stroke="#d8b878" stroke-width=".5" opacity=".5"/>
+      <text y="-12" text-anchor="middle" font-family="Georgia,serif" font-size="8.5" letter-spacing="1.2" fill="#ecd9b0">SCHMOLLSTER</text>
+      <text y="18" text-anchor="middle" font-family="Georgia,serif" font-size="6.5" fill="#ecd9b0" opacity=".8">33⅓ RPM</text>
+      <rect x="-22" y="4" width="10" height="2" fill="#ecd9b0" opacity=".6"/>
+    </g>
+  </g>
+  <!-- feststehender Lichtreflex auf der Platte -->
+  <path d="M140 130 L60 52 A112 112 0 0 1 98 27 Z" fill="#fff" opacity=".05"/>
+  <path d="M140 130 L220 208 A112 112 0 0 1 182 233 Z" fill="#fff" opacity=".04"/>
+  <circle cx="140" cy="130" r="4.5" fill="url(#${idp}m)" stroke="#555" stroke-width=".5"/>
+  <!-- Bedienelemente -->
+  <circle cx="34" cy="228" r="10" fill="url(#${idp}m)" stroke="#3a2a1e"/><circle cx="34" cy="228" r="4" fill="#5e1f2c" class="tt-led"/>
+  <text x="52" y="231" font-family="Georgia,serif" font-size="8" fill="#e8d6b4" opacity=".8">33 · 45</text>
+  <rect x="300" y="150" width="8" height="70" rx="4" fill="#2a170b" stroke="rgba(255,225,190,.15)"/><rect x="296" y="178" width="16" height="9" rx="2" fill="url(#${idp}m)"/>
+  <text x="268" y="246" font-family="Georgia,serif" font-size="7.5" letter-spacing="1.5" fill="#e8d6b4" opacity=".55">SCHMOLLSTER</text>
+  <!-- Tonarmstütze -->
+  <circle cx="285" cy="196" r="5" fill="#2a170b"/><rect x="281" y="190" width="8" height="5" rx="1.5" fill="url(#${idp}m)"/>
+  <!-- Tonarm (dreht um das Lager oben rechts) -->
+  <circle cx="276" cy="52" r="24" fill="rgba(0,0,0,.3)"/>
+  <circle cx="276" cy="50" r="22" fill="url(#${idp}m)" stroke="#5a5650" stroke-width=".8"/>
+  <circle cx="276" cy="50" r="15" fill="#2b2b2e"/>
+  <g class="tt-arm" style="transform-box:view-box;transform-origin:276px 50px">
+    <rect x="268" y="10" width="16" height="22" rx="4" fill="#1e1e21" stroke="#4a4a4e"/>
+    <path d="M276 50 L281 185" stroke="rgba(0,0,0,.35)" stroke-width="6" stroke-linecap="round" transform="translate(3 4)"/>
+    <path d="M276 50 L281 185" stroke="url(#${idp}m)" stroke-width="4.6" stroke-linecap="round"/>
+    <g transform="translate(281 185) rotate(22)">
+      <rect x="-7" y="-2" width="14" height="24" rx="2.5" fill="#1c1c1f" stroke="#6b6862"/>
+      <rect x="-3" y="16" width="6" height="5" fill="#c9a45c"/>
+      <rect x="7" y="2" width="9" height="2.4" rx="1.2" fill="url(#${idp}m)"/>
+    </g>
+    <circle cx="276" cy="50" r="7" fill="url(#${idp}m)" stroke="#444" stroke-width=".6"/>
+  </g>
+</svg>`;
+}
+
+/* Noten, die beim Abspielen aus den F-Löchern aufsteigen */
+const NOTE_SVGS = [
+  '<svg viewBox="0 0 26 34"><ellipse cx="9" cy="27" rx="7.5" ry="5.6" transform="rotate(-22 9 27)" fill="currentColor"/><rect x="14.6" y="3" width="2.6" height="24" rx="1.2" fill="currentColor"/><path d="M16 3 C20 6 25 8 23 16 C22 11 19 10 16 10 Z" fill="currentColor"/></svg>',
+  '<svg viewBox="0 0 26 34"><ellipse cx="6.5" cy="28" rx="5.8" ry="4.4" transform="rotate(-22 6.5 28)" fill="currentColor"/><ellipse cx="19.5" cy="24" rx="5.8" ry="4.4" transform="rotate(-22 19.5 24)" fill="currentColor"/><rect x="10.4" y="6" width="2.2" height="22" fill="currentColor"/><rect x="23.4" y="2" width="2.2" height="22" fill="currentColor"/><path d="M10.4 6 L25.6 2 L25.6 7 L10.4 11 Z" fill="currentColor"/></svg>',
+  '<svg viewBox="0 0 26 34"><ellipse cx="10" cy="27" rx="7.5" ry="5.6" transform="rotate(-22 10 27)" fill="currentColor"/><rect x="15.6" y="2" width="2.6" height="25" rx="1.2" fill="currentColor"/></svg>'
+];
+const NOTE_COLORS = ['#f2d79b', '#ffe7bd', '#e0b56e', '#f4e9dc'];
+let noteTimer = null, noteSide = 0;
+function emitNote() {
+  const st = $('cello-stage'); if (!st || st.offsetParent === null) return;
+  if (st.querySelectorAll('.note-fly').length > 14) return;
+  noteSide = 1 - noteSide;
+  const n = document.createElement('span'); n.className = 'note-fly';
+  const left = noteSide ? 71.5 : 28.5, top = 68 + Math.random() * 4;     // Position der F-Löcher (in % des Cellos)
+  const dir = noteSide ? 1 : -1;
+  n.style.cssText = `left:${left}%;top:${top}%;color:${NOTE_COLORS[(Math.random() * 4) | 0]};` +
+    `--dx:${dir * (40 + Math.random() * 70)}px;--dy:${-(130 + Math.random() * 120)}px;--rot:${dir * (10 + Math.random() * 30)}deg;--sc:${.9 + Math.random() * .5};--dur:${2.4 + Math.random() * 1.2}s`;
+  n.innerHTML = NOTE_SVGS[(Math.random() * NOTE_SVGS.length) | 0];
+  n.addEventListener('animationend', () => n.remove());
+  st.appendChild(n);
+}
+function setCelloPlaying(on) {
+  const st = $('cello-stage'); if (!st) return;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  on = on && currentTheme() === 'classic';
+  st.classList.toggle('playing', on);
+  if (on && !noteTimer && !reduce) { emitNote(); noteTimer = setInterval(emitNote, 420); }
+  if (!on && noteTimer) { clearInterval(noteTimer); noteTimer = null; }
+}
+function initTheme() {
+  $('cello-stage').insertAdjacentHTML('beforeend', celloSVG('cs'));
+  $('hero-cello').innerHTML = celloSVG('hc');
+  $('sp-cello').innerHTML = celloSVG('sc');
+  $('turntable').innerHTML = turntableSVG('tt');
+  $('hero-tt').innerHTML = turntableSVG('ht');
+  $('sp-tt').innerHTML = turntableSVG('st');
+  $('set-ver').textContent = APP_VERSION;
+  $('tagline').textContent = TAGLINES[currentTheme()];
+
+}
+
+
+/* ---------- Editionen: bestimmen nur das Design im Spielbildschirm ---------- */
+const EDITIONS = {
+  standard:    { name: 'Standard',    sub: 'Vintage-Plattenspieler',        icon: 'platte', theme: 'standard' },
+  weihnachten: { name: 'Weihnachten', sub: 'Eigenes Design folgt bald',     icon: 'tanne',  theme: 'standard' },
+  klassik:     { name: 'Klassik',     sub: 'Cello, Holz & Schiefer',        icon: 'cello',  theme: 'classic' }
+};
+function currentEdition() { const e = store.get('hs_edition', 'standard'); return EDITIONS[e] ? e : 'standard'; }
+function applyTheme(t) {
+  if (t === 'classic') document.documentElement.dataset.theme = 'classic'; else delete document.documentElement.dataset.theme;
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'classic' ? '#262b30' : '#131419';
+  if (typeof renderPlayButtons === 'function' && $('btn-toggle')) renderPlayButtons();
+}
+function renderEdChip() {
+  const e = EDITIONS[currentEdition()];
+  $('ed-chip').innerHTML = `${iconSVG(e.icon, 'currentColor', 'var(--card)')}<span>Edition: <b>${e.name}</b></span><span class="sw">⇄</span>`;
+}
+let edAfter = null;
+function openEditionSheet(after) {
+  edAfter = after || null;
+  const cur = currentEdition();
+  $('ed-opts').innerHTML = Object.entries(EDITIONS).map(([k, e]) =>
+    `<button type="button" class="ed-opt${k === cur ? ' cur' : ''}" data-edition="${k}"><span class="ed-ic">${iconSVG(e.icon, 'currentColor', 'var(--ed-bg)')}</span><span><b>${e.name}</b><small>${e.sub}</small></span><span class="ed-go">›</span></button>`).join('');
+  $('ed-sheet').hidden = false;
+  const first = $('ed-opts').querySelector('.cur') || $('ed-opts').firstElementChild; if (first) first.focus();
+}
+function closeEditionSheet() { $('ed-sheet').hidden = true; edAfter = null; }
+function chooseEdition(k) {
+  store.set('hs_edition', k);
+  const after = edAfter; closeEditionSheet();
+  renderEdChip();
+  if (after) after(); else if (currentView === 'play') applyTheme(EDITIONS[k].theme);
+}
+
 function playSplash() {
   const sp = $('splash');
   let done = false;
   const hide = () => { if (done) return; done = true; sp.classList.add('out'); setTimeout(() => sp.classList.remove('on', 'out'), 480); };
   sp.classList.add('on');
+  if (currentTheme() === 'classic') {
+    const spc = $('sp-cello'); let k = 0;
+    const iv = setInterval(() => { if (k++ > 8 || !sp.classList.contains('on')) return clearInterval(iv);
+      const n = document.createElement('span'); n.className = 'note-fly'; const side = k % 2;
+      n.style.cssText = `left:${side ? 71.5 : 28.5}%;top:70%;--dx:${(side ? 1 : -1) * (50 + Math.random() * 60)}px;--dy:-${150 + Math.random() * 90}px;--rot:${(side ? 1 : -1) * 20}deg;--dur:2.2s`;
+      n.innerHTML = NOTE_SVGS[k % 3]; n.addEventListener('animationend', () => n.remove()); spc.appendChild(n); }, 230);
+  }
   sp.addEventListener('click', hide, { once: true });
   setTimeout(hide, 2800);
   try { sessionStorage.setItem('hs_intro', '1'); } catch {}
 }
 async function boot() {
   wire();
+  initTheme();
   { // Intro nur beim normalen Öffnen – nicht beim Scannen einer Karte oder nach dem Spotify-Login
     let seen = false; try { seen = sessionStorage.getItem('hs_intro') === '1'; } catch {}
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
